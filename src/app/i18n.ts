@@ -33,5 +33,5 @@ export function useLang() {
   const { t, i18n: i } = useTranslation()
   const lang = (i.language as Lang) ?? 'ro'
   const locale = { ro: 'ro-MD', en: 'en-GB', ru: 'ru-RU' }[lang]
-  return { t, lang, pick: (l: L) => l[lang], num: (v: number, d = 0) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v) }
+  return { t, lang, pick: (l: L) => l[lang], num: (v: number, d = 0) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).formatToParts(v).map((p) => (p.type === 'group' && lang === 'ro' ? '\u00a0' : p.type === 'minusSign' ? '\u2212' : p.value)).join('') }
 }

@@ -46,7 +46,7 @@ function cahul(): Box[] {
 function soroca(): Box[] {
   const b: Box[] = []
   for (let i = 0; i < 20; i++) { const a = (i / 20) * Math.PI * 2; b.push([Math.cos(a) * 0.8, 0, Math.sin(a) * 0.8, 0.27, 0.7, 0.14, i % 2 ? T : I, -a + Math.PI / 2]) }
-  for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2 + 0.3; b.push([Math.cos(a) * 0.9, 0, Math.sin(a) * 0.9, 0.42, 1.05, 0.42, I, -a], [Math.cos(a) * 0.9, 1.05, Math.sin(a) * 0.9, 0.3, 0.16, 0.3, K, -a], [Math.cos(a) * 0.9, 1.21, Math.sin(a) * 0.9, 0.14, 0.12, 0.14, L, -a]) }
+  for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2 + 0.3; b.push([Math.cos(a) * 0.9, 0, Math.sin(a) * 0.9, 0.42, 1.05, 0.42, I, -a], [Math.cos(a) * 0.9, 1.05, Math.sin(a) * 0.9, 0.3, 0.16, 0.3, G, -a], [Math.cos(a) * 0.9, 1.21, Math.sin(a) * 0.9, 0.14, 0.12, 0.14, L, -a]) }
   b.push([0, 0, 0, 0.6, 0.08, 0.6, L])
   for (let i = 0; i < 6; i++) b.push(...tree(-1.3 + i * 0.5, 1.35))
   return b

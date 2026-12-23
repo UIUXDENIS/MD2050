@@ -17,7 +17,7 @@ export async function drawPoster(canvas: HTMLCanvasElement, a: Allocation, s: Sc
   const setF = () => { c.font = `700 ${size}px "${t.font}"`; c.letterSpacing = `${-size * 0.045}px` }
   setF(); while (Math.max(...lines.map((l) => c.measureText(l).width)) > 1000 && size > 50) { size -= 2; setF() }
   lines.forEach((l, i) => c.fillText(l, 36, 136 + i * size * 0.94))
-  if (t.name) { c.letterSpacing = '0px'; c.font = '600 26px "Manrope Variable"'; c.textAlign = 'right'; c.fillText(t.name, 1044, 60); c.textAlign = 'left' }
+  if (t.name) { c.letterSpacing = '0px'; c.font = '700 30px "Manrope Variable"'; c.textAlign = 'right'; c.fillText(t.name, 1044, 60); c.textAlign = 'left' }
   const h = POSTER.h - top - 172, rows = weave(a), tile = document.createElement('canvas')
   tile.width = COLS * 10; tile.height = ROWS * 10
   drawCarpet(tile.getContext('2d')!, rows, 0, 0, 10, '#10141040')
@@ -26,10 +26,10 @@ export async function drawPoster(canvas: HTMLCanvasElement, a: Allocation, s: Sc
   c.fillStyle = '#101410'; c.letterSpacing = '0px'
   INDICATORS.forEach((id, i) => {
     const x = 36 + (i % 4) * 254, yy = y + 42 + Math.floor(i / 4) * 42
-    c.font = '700 26px "Manrope Variable"'; c.fillText(String(Math.round(s[id])), x, yy)
-    c.font = '600 18px "Manrope Variable"'; c.fillText(t.indicators[id], x + 42, yy - 1, 205)
+    c.font = '700 32px "Manrope Variable"'; c.fillText(String(Math.round(s[id])), x, yy)
+    c.font = '600 20px "Manrope Variable"'; c.fillText(t.indicators[id], x + 48, yy - 2, 200)
   })
-  c.font = '500 16px "Manrope Variable"'; c.fillText(t.note, 36, POSTER.h - 24, 780)
+  c.font = '500 19px "Manrope Variable"'; c.fillText(t.note, 36, POSTER.h - 24, 780)
   c.save(); const lw = 200, ls = lw / wordmark.w; c.translate(POSTER.w - 36 - lw, POSTER.h - 24 - 9 * ls + 2); c.scale(ls, ls)
   c.fill(new Path2D(wordmark.d)); c.translate(wordmark.dotX, wordmark.dotY); c.fillStyle = '#34634B'; c.fill(new Path2D(wordmark.dot)); c.restore()
 }

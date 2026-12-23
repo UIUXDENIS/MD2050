@@ -25,12 +25,10 @@ export function MapSection() {
         theme: 'carbon', interactive: true, reduced, background: '#101410',
         onFrame: (pts) => { for (const p of pts) { const el = labels.current[p.id]; if (el) { el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`; el.style.visibility = p.visible ? 'visible' : 'hidden' } } },
       }))
-      const compose = () => { m.shift.x = innerWidth > 960 ? 0.17 : 0; m.applyShift() }
-      compose(); addEventListener('resize', compose); m.canvasOff = () => removeEventListener('resize', compose)
       m.growCity('all', true, 0); m.overview(0); m.controls?.addEventListener('start', () => { m.stopMotion(); setTour(false) })
       setReady(true)
     })
-    return () => { dead = true; setReady(false); map.current?.canvasOff?.(); map.current?.dispose(); map.current = null }
+    return () => { dead = true; setReady(false); map.current?.dispose(); map.current = null }
   }, [near, show3d, reduced])
 
   useEffect(() => { const m = map.current; if (!ready || !m) return; if (city) m.goTo(city); else m.overview() }, [city, ready])
@@ -50,7 +48,7 @@ export function MapSection() {
   const sel = CITIES.find((c) => c.id === city)
   const act = (f: (m: WovenMap) => void) => () => { setTour(false); if (map.current) f(map.current) }
   return (
-    <section id="map" className="mapsec" aria-labelledby="map-t">
+    <section id="map" className={`mapsec${sel ? ' picked' : ''}`} aria-labelledby="map-t">
       <div ref={host} className="stage">
         {show3d ? <><canvas ref={canvas} tabIndex={0} aria-label={t('map.canvas')} role="application" onKeyDown={key} />
           <div className={`labels${city ? ' dim' : ''}`}>{CITIES.map((c) => <button key={c.id} tabIndex={-1} aria-hidden="true" className={c.id === city ? 'on' : ''} ref={(el) => { labels.current[c.id] = el }} onClick={() => choose(c.id)}><span>{pick(c.name)}</span></button>)}</div></>
@@ -61,6 +59,10 @@ export function MapSection() {
           <h2 id="map-t">{t('map.title')}</h2>
           <p>{webgl ? t('map.lead') : t('map.fallback')}</p>
           <div className="row"><button className="btn lime" onClick={() => { if (tour) setTour(false); else { setCity(CITIES[0].id); setTour(true) } }}>{tour ? t('map.tourStop') : t('map.tour')}</button>{city && <button className="btn ghost" onClick={() => choose(null)}>{t('map.overview')}</button>}</div>
+        </div>
+        <div className="ctl">
+          <div className="seg" role="group" aria-label={t('map.viewLabel')}><button disabled={!webgl} aria-pressed={show3d} onClick={() => setFlat(false)}>{t('map.view3d')}</button><button aria-pressed={!show3d} onClick={() => { setTour(false); setFlat(true) }}>{t('map.view2d')}</button></div>
+          {show3d && <div className="zoom"><button aria-label={t('map.left')} onClick={act((m) => m.rotate(-0.4, 0))}>↺</button><button aria-label={t('map.right')} onClick={act((m) => m.rotate(0.4, 0))}>↻</button><button aria-label={t('map.zoomOut')} onClick={act((m) => m.zoom(1.3))}>−</button><button aria-label={t('map.zoomIn')} onClick={act((m) => m.zoom(0.75))}>+</button></div>}
         </div>
         <div className="panel" aria-live="polite">
           {sel && <article key={sel.id} className="city">
@@ -73,10 +75,6 @@ export function MapSection() {
           <div role="group" aria-label={t('map.cities')}><h3>{t('map.cities')}</h3><ul>{CITIES.map((c) => <li key={c.id}><button aria-pressed={c.id === city} onClick={() => choose(c.id === city ? null : c.id)}>{pick(c.name)}</button></li>)}</ul></div>
           <div role="group" aria-label={t('map.layers')}><h3>{t('map.layers')}</h3><ul>{LAYER_IDS.map((l) => <li key={l}><button aria-pressed={layers.includes(l)} onClick={() => { if (!layers.includes(l)) choose(null); setLayers((s) => (s.includes(l) ? s.filter((x) => x !== l) : [...s, l])) }}>{t(`map.layer.${l}`)}</button></li>)}</ul></div>
           {layers.length > 0 && <ul className="legend">{layers.flatMap((l) => LAYERS[l].map((f, i) => <li key={l + i} className={f.status}><i aria-hidden="true" />{pick(f.name)}<span className="sr">, {t(`map.${f.status}`)}</span></li>))}</ul>}
-        </div>
-        <div className="ctl">
-          <div className="seg" role="group" aria-label={t('map.viewLabel')}><button disabled={!webgl} aria-pressed={show3d} onClick={() => setFlat(false)}>{t('map.view3d')}</button><button aria-pressed={!show3d} onClick={() => { setTour(false); setFlat(true) }}>{t('map.view2d')}</button></div>
-          {show3d && <div className="zoom"><button aria-label={t('map.left')} onClick={act((m) => m.rotate(-0.4, 0))}>↺</button><button aria-label={t('map.right')} onClick={act((m) => m.rotate(0.4, 0))}>↻</button><button aria-label={t('map.zoomOut')} onClick={act((m) => m.zoom(1.3))}>−</button><button aria-label={t('map.zoomIn')} onClick={act((m) => m.zoom(0.75))}>+</button></div>}
         </div>
         <p className="fine"><span className="k real"><i />{t('map.real')}</span><span className="k concept"><i />{t('map.concept')}</span>{show3d && t('map.help')} {t('map.note')}</p>
       </div>

@@ -6,16 +6,16 @@
   "hero": { "title": "Viitorul nu este ceva ce așteptăm. Este ceva ce construim.", "sub": "O călătorie interactivă prin posibilitățile Republicii Moldova în anul 2050.", "cta": "Explorează viitorul", "skip": "Sari peste introducere", "replay": "Reia introducerea", "concept": "Orașul din imagine este un scenariu imaginat.", "mapAlt": "Harta Republicii Moldova țesută din noduri, în relief, cu Porțile Orașului crescând deasupra Chișinăului." },
   "today": {
     "title": "Înainte de 2050, să numărăm ce avem.",
-    "lead": "Fiecare nod din țesătura de mai jos înseamnă 5 000 de oameni. Schimbă întrebarea și aceeași țară se colorează altfel.",
+    "lead": "Fiecare nod din țesătura de mai jos înseamnă 5 000 de oameni. Schimbă întrebarea și aceeași țară se colorează altfel.",
     "modes": { "all": "Câți suntem", "area": "Unde locuim", "loss": "Câți am pierdut" },
     "modesLabel": "Alege întrebarea",
-    "all": { "big": "2 409,2 mii", "text": "de oameni locuiau obișnuit în țară la recensământul din 2024.", "alt": "482 de noduri, fiecare de 5 000 de oameni." },
-    "area": { "big": "53,6% la sat", "text": "1 290,2 mii de oameni trăiesc în sate și 1 119,0 mii în orașe. BNS numește Moldova practic cea mai rurală țară din Europa.", "alt": "258 de noduri rurale și 224 de noduri urbane.", "rural": "Sat", "urban": "Oraș" },
-    "loss": { "big": "−49,9 mii", "text": "de oameni în doi ani: de la 2 415,5 mii la 1 ianuarie 2024 la 2 365,6 mii la 1 ianuarie 2026. Zece noduri desprinse din margine.", "alt": "483 de noduri, dintre care 10 desprinse.", "lost": "Pierduți în doi ani" },
+    "all": { "big": "2 409,2 mii", "text": "de oameni locuiau obișnuit în țară la recensământul din 2024.", "alt": "482 de noduri, fiecare de 5 000 de oameni." },
+    "area": { "big": "53,6% la sat", "text": "1 290,2 mii de oameni trăiesc în sate și 1 119,0 mii în orașe. BNS numește Moldova practic cea mai rurală țară din Europa.", "alt": "258 de noduri rurale și 224 de noduri urbane.", "rural": "Sat", "urban": "Oraș" },
+    "loss": { "big": "−49,9 mii", "text": "de oameni în doi ani: de la 2 415,5 mii la 1 ianuarie 2024 la 2 365,6 mii la 1 ianuarie 2026. Zece noduri desprinse din margine.", "alt": "483 de noduri, dintre care 10 desprinse.", "lost": "Pierduți în doi ani" },
     "migTitle": "Plecările încetinesc, dar nu s-au oprit.",
     "migText": "Migrația netă în mii de persoane. Fiecare fir care atârnă înseamnă o mie de oameni plecați în plus față de cei veniți.",
     "powerTitle": "Din cât curent consumăm, producem puțin peste un sfert.",
-    "powerText": "Producția primară față de consumul intern brut de energie electrică, în GWh. În 2024 producția a coborât la 651 GWh; în 2025 a revenit la 1 163.",
+    "powerText": "Producția primară față de consumul intern brut de energie electrică, în GWh. În 2024 producția a coborât la 651 GWh; în 2025 a revenit la 1 163.",
     "powerMade": "Produs", "powerUsed": "Consumat", "powerRatio": "{{v}}% din consum",
     "ren": "Energia regenerabilă în consumul final brut de energie a fost de 20,8% în 2024, după 23,0% în 2023.",
     "lifeTitle": "O femeie trăiește, în medie, cu aproape nouă ani mai mult decât un bărbat.",
@@ -24,7 +24,7 @@
     "passTitle": "Mai mulți călători în transportul public", "passUnit": "milioane de pasageri în 2025",
     "netTitle": "Mai multe conexiuni la internet", "netUnit": "abonați în bandă largă la 100 de locuitori, 2025",
     "agriTitle": "Recolta urmează vremea", "agriText": "Producția în mii de tone. Diferența dintre un an bun și unul secetos arată cât de expusă este agricultura.", "cereals": "Cereale și leguminoase", "grapes": "Struguri",
-    "gdpTitle": "Economia, în 2025", "gdpUnit": "miliarde de lei, PIB nominal", "gdpText": "Creștere reală de 2,4% față de 2024. Pe locuitor revin 149 752 de lei.",
+    "gdpTitle": "Economia, în 2025", "gdpUnit": "miliarde de lei, PIB nominal", "gdpText": "Creștere reală de 2,4% față de 2024. Pe locuitor revin 149 752 de lei.",
     "natTitle": "Natura protejată", "natUnit": "arii protejate din zonele-cheie pentru biodiversitate, 2025",
     "missing": "Nu am inclus calitatea aerului, ponderea ramurilor în PIB și starea drumurilor: nu am găsit pentru ele o cifră recentă, verificată direct la sursa oficială. Apar aici ca indisponibile.",
     "source": "Sursa", "table": "Vezi datele ca tabel", "year": "An"
@@ -66,7 +66,7 @@
       "Unele investiții au un cost: drumurile și agricultura apasă asupra mediului, digitalizarea consumă energie și îi poate lăsa în urmă pe cei fără competențe.",
       "Ce lipsește: timpul, demografia, corupția, contextul extern și diferențele dintre regiuni."
     ], "weights": "Ponderile modelului",
-    "poster": "Moldova mea în 2050", "posterTitle": "Moldova mea\nîn 2050", "posterLead": "Covorul tău, gata de distribuit. 1080 × 1350 px, potrivit pentru Instagram, Facebook și LinkedIn.",
+    "poster": "Moldova mea în 2050", "posterTitle": "Moldova mea\nîn 2050", "posterLead": "Covorul tău, gata de distribuit. 1080 × 1350 px, potrivit pentru Instagram, Facebook și LinkedIn.",
     "name": "Numele tău pe poster (opțional)", "make": "Descarcă posterul", "made": "Posterul a fost descărcat", "share": "Distribuie", "copy": "Copiază linkul scenariului", "copied": "Link copiat", "copyFail": "Nu am putut copia. Linkul este în bara de adrese.",
     "empty": "Dă câteva noduri unui domeniu ca să poți face posterul.", "posterNote": "Scenariu imaginat, nu prognoză. MD.2050, DEN Studio.",
     "carpetAlt": "Covorul scenariului tău: {{list}}.", "unspent": "{{n}} nealocate"
@@ -88,7 +88,7 @@
   "sources": {
     "title": "Surse și metodologie", "lead": "Cifrele despre prezent vin din publicații oficiale. Tot ce ține de 2050 este ficțiune asumată, nu proiect guvernamental sau prognoză.",
     "org": "Instituție", "doc": "Document", "period": "Perioadă", "accessed": "Consultat",
-    "notes": ["Datele BNS nu includ localitățile din stânga Nistrului și municipiul Bender. Harta arată întregul teritoriu recunoscut internațional.", "Ponderea producției de energie în consum este calculul nostru, pe baza valorilor BNS.", "În reprezentarea cu noduri, valorile sunt rotunjite la cel mai apropiat multiplu de 5 000."]
+    "notes": ["Datele BNS nu includ localitățile din stânga Nistrului și municipiul Bender. Harta arată întregul teritoriu recunoscut internațional.", "Ponderea producției de energie în consum este calculul nostru, pe baza valorilor BNS.", "În reprezentarea cu noduri, valorile sunt rotunjite la cel mai apropiat multiplu de 5 000."]
   },
   "footer": { "by": "An independent creative initiative by DEN Studio.", "about": "MD.2050 este gândit și realizat de DEN Studio, studio de design din Moldova. Este un proiect propriu, fără finanțare, parteneri sau susținere instituțională.", "idea": "Identitatea pornește de la scoarța moldovenească: un covor este o imagine construită din decizii mici, repetate. Harta, graficele, iconurile și posterul folosesc același nod.", "status": "Versiune în lucru. Sunt gata introducerea, Moldova astăzi, harta, simulatorul și manifestul.", "top": "Înapoi sus" }
 }

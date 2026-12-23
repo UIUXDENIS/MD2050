@@ -63,10 +63,10 @@ void main(){
   #include <colorspace_fragment>
 }`
 
-export type Theme = 'forest' | 'carbon'
+export type Theme = 'daylight' | 'carbon'
 const TONES: Record<Theme, { low: string; high: string; motif: string; heart: string; edge: string; water: string }> = {
-  forest: { low: '#C9CDB4', high: '#F3F3E9', motif: '#7FA07C', heart: '#D4FA52', edge: '#101410', water: '#A8C9DC' },
-  carbon: { low: '#26493A', high: '#5C9672', motif: '#BFD9A4', heart: '#D4FA52', edge: '#F3F3E9', water: '#A8C9DC' },
+  daylight: { low: '#D9DCC6', high: '#F6F6EE', motif: '#94B58F', heart: '#D4FA52', edge: '#5E9A6F', water: '#7FB0CB' },
+  carbon: { low: '#26493A', high: '#5C9672', motif: '#A3C99A', heart: '#7DB08A', edge: '#F3F3E9', water: '#A8C9DC' },
 }
 
 interface Inst { pos: [number, number, number]; size: [number, number, number]; color: string | Color; meta: [number, number, number, number] }
@@ -81,7 +81,6 @@ export class WovenMap {
   readonly target = new Vector3(CENTER[0], 0, CENTER[1])
   /** Deplasarea subiectului în cadru, ca fracție din lățime/înălțime (compoziții asimetrice). */
   readonly shift = { x: 0, y: 0 }
-  canvasOff?: () => void
   private terrain: Mesh
   private cities = new Map<CityId, Mesh>()
   private layers = new Map<LayerId, Mesh>()
@@ -128,7 +127,7 @@ export class WovenMap {
   private material(terrain: boolean, pulse = false) {
     return new ShaderMaterial({
       vertexShader: VERT, fragmentShader: FRAG,
-      uniforms: { uAssemble: { value: 1 }, uRise: { value: 1 }, uGrow: { value: 0 }, uTime: { value: 0 }, uTerrain: { value: terrain ? 1 : 0 }, uPulse: { value: pulse ? 1 : 0 }, uFocus: { value: new Vector3() }, uFocusColor: { value: new Color('#D4FA52') } },
+      uniforms: { uAssemble: { value: 1 }, uRise: { value: 1 }, uGrow: { value: 0 }, uTime: { value: 0 }, uTerrain: { value: terrain ? 1 : 0 }, uPulse: { value: pulse ? 1 : 0 }, uFocus: { value: new Vector3() }, uFocusColor: { value: new Color('#A8C9DC') } },
     })
   }
   private mesh(list: Inst[], mat: ShaderMaterial) {
@@ -224,7 +223,7 @@ export class WovenMap {
   /** Distanța la care întreaga țară încape în cadru. */
   get overviewDist() { const a = this.camera.aspect; return Math.min(92, a > 1 ? 66 : Math.max(66, 60 / a)) }
   overview(duration = 2) { this.focus(null); return this.fly(new Vector3(CENTER[0], 0, CENTER[1]), this.overviewDist, 0.62, -0.18, duration) }
-  goTo(id: CityId, duration = 2.2) { const a = this.anchors.find((c) => c.id === id)!; this.focus(id); return this.fly(a.v.clone().add(new Vector3(0, 0.5, 0)), this.camera.aspect > 1 ? 14 : 17, 1.0, -0.42, duration) }
+  goTo(id: CityId, duration = 2.2) { const a = this.anchors.find((c) => c.id === id)!; this.focus(id); return this.fly(a.v.clone().add(new Vector3(0, 0.5, 0)), this.camera.aspect > 1.25 ? 14 : 17, 1.0, -0.42, duration) }
   anchor(id: CityId) { return this.anchors.find((c) => c.id === id)!.v }
   focus(id: CityId | null) {
     const f = (this.terrain.material as ShaderMaterial).uniforms.uFocus.value as Vector3

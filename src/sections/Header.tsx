@@ -21,7 +21,7 @@ export function Header() {
   const changeVol = async (v: number) => { setVol(v); store.set('md2050:vol', String(v)); (await import('../features/sound/ambient')).setVolume(v) }
   return (
     <header className={`top${solid ? ' solid' : ''}${open ? ' open' : ''}`}>
-      <a href="#top" className="brand" aria-label="MD.2050"><Wordmark dot="var(--lime)" /></a>
+      <a href="#top" className="brand" aria-label="MD.2050"><Wordmark dot={solid || open ? 'var(--lime)' : 'var(--forest)'} /></a>
       <button className="burger" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? t('nav.close') : t('nav.menu')}</button>
       <nav id="nav" aria-label={t('nav.label')}>
         <ul>{CHAPTERS.map((c) => <li key={c}><a href={`#${c}`} onClick={() => setOpen(false)}>{t(`nav.${c}`)}</a></li>)}</ul>

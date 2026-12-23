@@ -1,0 +1,55 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test } from '@playwright/test'
+
+test('introducerea rulează, poate fi sărită și nu blochează derularea', async ({ page }) => {
+  await page.goto('/')
+  const skip = page.getByRole('button', { name: 'Sari peste introducere' })
+  await expect(skip).toBeVisible()
+  await page.evaluate(() => scrollTo({ top: 400, behavior: 'instant' })); expect(await page.evaluate(() => scrollY)).toBeGreaterThan(300)
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
+  await page.waitForTimeout(1500); await skip.click()
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Reia introducerea' })).toBeVisible()
+  await page.reload(); await expect(skip).toHaveCount(0)
+})
+test('limbile se schimbă fără să piardă scenariul', async ({ page }, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto('/?s=20-20-20-20-5-5-5-5-0')
+  const pick = async (n: string) => { if (info.project.name === 'mobil' && !(await page.locator('#nav').isVisible())) await page.locator('.burger').click(); await page.locator('.langs').getByRole('button', { name: n }).click() }
+  await pick('EN'); await expect(page).toHaveURL(/\/en\/\?s=20-20/); await expect(page.locator('html')).toHaveAttribute('lang', 'en'); await expect(page.locator('#sim-t')).toHaveText('Build your Moldova.')
+  await pick('RU'); await expect(page.locator('#sim-t')).toHaveText('Построй свою Молдову.'); await expect(page.locator('#s-edu')).toHaveValue('20')
+  await page.goto('/ru/'); await expect(page.locator('html')).toHaveAttribute('lang', 'ru')
+})
+test('simulatorul respectă bugetul, salvează, reîncarcă și exportă posterul', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto('/#sim')
+  await page.getByRole('button', { name: 'Golește covorul' }).click()
+  await page.locator('#s-edu').fill('60'); await page.locator('#s-health').fill('60')
+  await expect(page.locator('#s-health')).toHaveValue('40'); await expect(page.getByText('Bugetul e epuizat').first()).toBeVisible()
+  await page.getByRole('button', { name: 'Salvează pe dispozitiv' }).click()
+  await page.getByRole('button', { name: 'Moldova verde' }).click(); await expect(page.locator('#s-energy')).toHaveValue('26')
+  await page.getByRole('button', { name: 'Reia scenariul salvat' }).click(); await expect(page.locator('#s-edu')).toHaveValue('60')
+  await page.getByLabel('Numele tău pe poster').fill('Ștefan'); await page.waitForTimeout(500)
+  const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descarcă posterul' }).click()])
+  expect(d.suggestedFilename()).toBe('MD2050-ro.png')
+})
+test('harta: orașe, straturi, tur și varianta 2D', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto('/#map')
+  const towns = page.getByRole('group', { name: 'Orașe' })
+  await towns.getByRole('button', { name: 'Soroca' }).click(); await expect(page.locator('.city h3')).toHaveText('Soroca')
+  await page.getByRole('button', { name: 'Orașul următor' }).click(); await expect(page.locator('.city h3')).toHaveText('Ungheni')
+  await page.getByRole('button', { name: 'Energie', exact: true }).click(); await expect(page.locator('.legend .real')).toHaveCount(2); await expect(page.locator('.legend .concept')).toHaveCount(3)
+  await page.getByRole('button', { name: 'Pornește turul' }).click(); await expect(page.locator('.city h3')).toHaveText('Chișinău'); await expect(page.locator('.city h3')).toHaveText('Bălți', { timeout: 15_000 })
+  await page.getByRole('button', { name: 'Oprește turul' }).click()
+  await page.getByRole('button', { name: '2D', exact: true }).click(); const g = page.locator('.flatmap').getByRole('button', { name: 'Cahul' }); await g.focus(); await page.keyboard.press('Enter'); await expect(page.locator('.city h3')).toHaveText('Cahul')
+})
+test('fără WebGL apare harta 2D, iar pagina rămâne utilizabilă', async ({ page }) => {
+  await page.addInitScript(() => { const o = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, t: string, ...a: unknown[]) { return /webgl/.test(t) ? null : (o as (...x: unknown[]) => unknown).call(this, t, ...a) } as never })
+  await page.goto('/'); await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await page.locator('#map').scrollIntoViewIfNeeded(); await expect(page.locator('.flatmap')).toBeVisible(); await expect(page.getByText('nu poate afișa harta 3D')).toBeVisible()
+})
+for (const path of ['/', '/en/', '/ru/']) test(`accesibilitate și depășiri de layout ${path}`, async ({ page }) => {
+  const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message))
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto(path); await page.locator('#sources').scrollIntoViewIfNeeded(); await page.waitForTimeout(800)
+  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
+  expect(r.violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target + ' ' + (n.any[0]?.message ?? '')).join(' | ')}`)).toEqual([])
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0); expect(errors).toEqual([])
+})

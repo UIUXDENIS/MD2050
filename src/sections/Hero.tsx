@@ -21,7 +21,7 @@ export function Hero() {
     void import('../features/map/WovenMap').then(({ WovenMap, hasWebGL }) => {
       if (dead || !canvas.current) return
       if (!hasWebGL()) { setWebgl(false); setPhase('done'); return }
-      const m = (map.current = new WovenMap(canvas.current, { theme: 'forest', interactive: false, reduced, background: '#34634B' }))
+      const m = (map.current = new WovenMap(canvas.current, { theme: 'daylight', interactive: false, reduced, background: '#A8C9DC' }))
       const wide = () => m.camera.aspect > 1
       const compose = () => { m.shift.x = wide() ? 0.2 : 0; m.shift.y = wide() ? 0.02 : -0.2; m.applyShift() }
       compose()
@@ -65,11 +65,13 @@ export function Hero() {
   return (
     <section ref={root} id="top" className={`hero ${phase}${webgl ? '' : ' flat'}`} aria-labelledby="hero-t">
       <canvas key={run} ref={canvas} role="img" aria-label={t('hero.mapAlt')} />
-      {phase === 'intro' && (
-        <div className="count"><svg viewBox={`0 0 ${mark.w} 9`} aria-hidden="true" shapeRendering="crispEdges" fill="currentColor"><path d={mark.d} /><path d={mark.dot} transform={`translate(${mark.dotX} ${mark.dotY})`} fill="var(--lime)" /></svg></div>
-      )}
       <div className="hero-copy">
-        <h1 id="hero-t">{t('hero.title')}</h1>
+        <div className="hero-t">
+          <h1 id="hero-t">{t('hero.title')}</h1>
+      {phase === 'intro' && (
+        <div className="count"><svg viewBox={`0 0 ${mark.w} 9`} aria-hidden="true" shapeRendering="crispEdges" fill="currentColor"><path d={mark.d} /><path d={mark.dot} transform={`translate(${mark.dotX} ${mark.dotY})`} fill="var(--forest)" /></svg></div>
+      )}
+        </div>
         <p>{t('hero.sub')}</p>
         <a className="btn lime" href="#today">{t('hero.cta')}</a>
       </div>
