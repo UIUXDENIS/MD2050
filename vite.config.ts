@@ -23,5 +23,5 @@ export function seo(site: string): Plugin {
 }
 export default defineConfig(({ mode }) => ({
   plugins: [react(), seo((loadEnv(mode, process.cwd()).VITE_SITE_URL ?? '').replace(/\/$/, ''))],
-  build: { target: 'es2022', rollupOptions: { input: { ro: 'index.html', en: 'en/index.html', ru: 'ru/index.html' } } },
+  build: { target: 'es2022', assetsInlineLimit: 0, chunkSizeWarningLimit: 700, rollupOptions: { input: { ro: 'index.html', en: 'en/index.html', ru: 'ru/index.html' } } },
 }))

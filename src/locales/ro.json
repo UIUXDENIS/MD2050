@@ -1,94 +1,789 @@
 {
-  "meta": { "title": "MD.2050: Designing Tomorrow", "desc": "O călătorie interactivă prin posibilitățile Republicii Moldova în anul 2050. O inițiativă creativă independentă DEN Studio." },
+  "meta": {
+    "title": "MD.2050: Designing Tomorrow",
+    "desc": "O călătorie interactivă prin posibilitățile Republicii Moldova în anul 2050. O inițiativă creativă independentă DEN Studio."
+  },
   "skipToContent": "Sari la conținut",
-  "nav": { "label": "Capitole", "today": "Moldova astăzi", "map": "Harta", "sim": "Simulatorul", "manifest": "Manifestul", "sources": "Surse", "lang": "Limba", "menu": "Meniu", "close": "Închide", "progress": "Cât ai parcurs din proiect" },
-  "sound": { "on": "Pornește sunetul", "off": "Oprește sunetul", "volume": "Volum" },
-  "hero": { "title": "Viitorul nu este ceva ce așteptăm. Este ceva ce construim.", "sub": "O călătorie interactivă prin posibilitățile Republicii Moldova în anul 2050.", "cta": "Explorează viitorul", "skip": "Sari peste introducere", "replay": "Reia introducerea", "concept": "Orașul din imagine este un scenariu imaginat.", "mapAlt": "Harta Republicii Moldova țesută din noduri, în relief, cu Porțile Orașului crescând deasupra Chișinăului." },
+  "nav": {
+    "label": "Capitole",
+    "today": "Moldova astăzi",
+    "map": "Harta 3D",
+    "sim": "Simulatorul",
+    "manifest": "Manifestul",
+    "sources": "Surse",
+    "lang": "Limba",
+    "menu": "Meniu",
+    "close": "Închide",
+    "progress": "Cât ai parcurs din proiect",
+    "index": "Cuprins",
+    "cities": "Orașele viitorului",
+    "portal": "Portalul temporal",
+    "mobility": "Mobilitate",
+    "compare": "Acum și atunci",
+    "energy": "Energie și mediu",
+    "edu": "Educație",
+    "agri": "Agricultură",
+    "economy": "Economie și tehnologie",
+    "health": "Sănătate",
+    "culture": "Cultură și identitate",
+    "day": "O zi în 2050",
+    "capsule": "Capsula timpului"
+  },
+  "sound": {
+    "on": "Pornește sunetul",
+    "off": "Oprește sunetul",
+    "volume": "Volum"
+  },
+  "hero": {
+    "title": "Viitorul nu este ceva ce așteptăm. Este ceva ce construim.",
+    "sub": "O călătorie interactivă prin posibilitățile Republicii Moldova în anul 2050.",
+    "cta": "Explorează viitorul",
+    "skip": "Sari peste introducere",
+    "replay": "Reia introducerea",
+    "concept": "Orașul din imagine este un scenariu imaginat.",
+    "mapAlt": "Harta Republicii Moldova țesută din noduri, în relief, cu Porțile Orașului crescând deasupra Chișinăului.",
+    "loading": "Se țese harta"
+  },
   "today": {
     "title": "Înainte de 2050, să numărăm ce avem.",
     "lead": "Fiecare nod din țesătura de mai jos înseamnă 5 000 de oameni. Schimbă întrebarea și aceeași țară se colorează altfel.",
-    "modes": { "all": "Câți suntem", "area": "Unde locuim", "loss": "Câți am pierdut" },
+    "modes": {
+      "all": "Câți suntem",
+      "area": "Unde locuim",
+      "loss": "Câți am pierdut"
+    },
     "modesLabel": "Alege întrebarea",
-    "all": { "big": "2 409,2 mii", "text": "de oameni locuiau obișnuit în țară la recensământul din 2024.", "alt": "482 de noduri, fiecare de 5 000 de oameni." },
-    "area": { "big": "53,6% la sat", "text": "1 290,2 mii de oameni trăiesc în sate și 1 119,0 mii în orașe. BNS numește Moldova practic cea mai rurală țară din Europa.", "alt": "258 de noduri rurale și 224 de noduri urbane.", "rural": "Sat", "urban": "Oraș" },
-    "loss": { "big": "−49,9 mii", "text": "de oameni în doi ani: de la 2 415,5 mii la 1 ianuarie 2024 la 2 365,6 mii la 1 ianuarie 2026. Zece noduri desprinse din margine.", "alt": "483 de noduri, dintre care 10 desprinse.", "lost": "Pierduți în doi ani" },
+    "all": {
+      "big": "{{v}} mii",
+      "text": "de oameni locuiau obișnuit în țară la recensământul din 2024.",
+      "alt": "{{n}} noduri, fiecare de {{k}} de oameni."
+    },
+    "area": {
+      "big": "{{p}}% la sat",
+      "text": "{{r}} mii de oameni trăiesc în sate și {{u}} mii în orașe. BNS numește Moldova practic cea mai rurală țară din Europa.",
+      "alt": "{{r}} noduri rurale și {{u}} noduri urbane.",
+      "rural": "Sat",
+      "urban": "Oraș"
+    },
+    "loss": {
+      "big": "−{{v}} mii",
+      "text": "de oameni în doi ani: de la {{a}} mii la 1 ianuarie 2024 la {{b}} mii la 1 ianuarie 2026. {{n}} noduri desprinse din margine.",
+      "alt": "{{t}} noduri, dintre care {{n}} desprinse.",
+      "lost": "Pierduți în doi ani"
+    },
     "migTitle": "Plecările încetinesc, dar nu s-au oprit.",
     "migText": "Migrația netă în mii de persoane. Fiecare fir care atârnă înseamnă o mie de oameni plecați în plus față de cei veniți.",
     "powerTitle": "Din cât curent consumăm, producem puțin peste un sfert.",
     "powerText": "Producția primară față de consumul intern brut de energie electrică, în GWh. În 2024 producția a coborât la 651 GWh; în 2025 a revenit la 1 163.",
-    "powerMade": "Produs", "powerUsed": "Consumat", "powerRatio": "{{v}}% din consum",
+    "powerMade": "Produs",
+    "powerUsed": "Consumat",
+    "powerRatio": "{{v}}% din consum",
     "ren": "Energia regenerabilă în consumul final brut de energie a fost de 20,8% în 2024, după 23,0% în 2023.",
     "lifeTitle": "O femeie trăiește, în medie, cu aproape nouă ani mai mult decât un bărbat.",
-    "lifeText": "Speranța de viață la naștere, în ani.", "men": "Bărbați", "women": "Femei",
-    "pupilsTitle": "Mai mulți elevi și studenți", "pupilsUnit": "mii, anul de studii 2025/26",
-    "passTitle": "Mai mulți călători în transportul public", "passUnit": "milioane de pasageri în 2025",
-    "netTitle": "Mai multe conexiuni la internet", "netUnit": "abonați în bandă largă la 100 de locuitori, 2025",
-    "agriTitle": "Recolta urmează vremea", "agriText": "Producția în mii de tone. Diferența dintre un an bun și unul secetos arată cât de expusă este agricultura.", "cereals": "Cereale și leguminoase", "grapes": "Struguri",
-    "gdpTitle": "Economia, în 2025", "gdpUnit": "miliarde de lei, PIB nominal", "gdpText": "Creștere reală de 2,4% față de 2024. Pe locuitor revin 149 752 de lei.",
-    "natTitle": "Natura protejată", "natUnit": "arii protejate din zonele-cheie pentru biodiversitate, 2025",
+    "lifeText": "Speranța de viață la naștere, în ani.",
+    "men": "Bărbați",
+    "women": "Femei",
+    "pupilsTitle": "Mai mulți elevi și studenți",
+    "pupilsUnit": "mii, anul de studii 2025/26",
+    "passTitle": "Mai mulți călători în transportul public",
+    "passUnit": "milioane de pasageri în 2025",
+    "netTitle": "Mai multe conexiuni la internet",
+    "netUnit": "abonați în bandă largă la 100 de locuitori, 2025",
+    "agriTitle": "Recolta urmează vremea",
+    "agriText": "Producția în mii de tone. Diferența dintre un an bun și unul secetos arată cât de expusă este agricultura.",
+    "cereals": "Cereale și leguminoase",
+    "grapes": "Struguri",
+    "gdpTitle": "Economia, în 2025",
+    "gdpUnit": "miliarde de lei, PIB nominal",
+    "gdpText": "Creștere reală de 2,4% față de 2024. Pe locuitor revin 149 752 de lei.",
+    "natTitle": "Natura protejată",
+    "natUnit": "arii protejate din zonele-cheie pentru biodiversitate, 2025",
     "missing": "Nu am inclus calitatea aerului, ponderea ramurilor în PIB și starea drumurilor: nu am găsit pentru ele o cifră recentă, verificată direct la sursa oficială. Apar aici ca indisponibile.",
-    "source": "Sursa", "table": "Vezi datele ca tabel", "year": "An"
+    "source": "Sursa",
+    "table": "Vezi datele ca tabel",
+    "year": "An",
+    "axis": "Axa începe la 64 de ani, nu la zero.",
+    "natAlt": "{{n}} din {{t}} noduri",
+    "trolley": "Troleibuze",
+    "rail": "Tren",
+    "deaths": "Decedați în accidente"
   },
   "map": {
     "title": "O țară pe care o poți roti.",
-    "lead": "Alege un oraș ca să vezi ce ar putea deveni sau pornește turul. Tot ce este verde-lime e imaginat; tot ce este alb există.",
-    "tour": "Pornește turul", "tourStop": "Oprește turul", "overview": "Toată țara", "view3d": "3D", "view2d": "2D", "viewLabel": "Tipul hărții",
-    "cities": "Orașe", "layers": "Straturi", "real": "Există", "concept": "Imaginat",
-    "zoomIn": "Apropie", "zoomOut": "Depărtează", "left": "Rotește la stânga", "right": "Rotește la dreapta",
+    "lead": "Alege un oraș ca să vezi ce ar putea deveni sau pornește un tur. Pătratele albe există. Romburile lime sunt imaginate.",
+    "tour": "Toate orașele",
+    "tourStop": "Oprește turul",
+    "overview": "Toată țara",
+    "view3d": "3D",
+    "view2d": "2D",
+    "viewLabel": "Tipul hărții",
+    "cities": "Orașe",
+    "layers": "Straturi",
+    "real": "Există",
+    "concept": "Imaginat",
+    "zoomIn": "Apropie",
+    "zoomOut": "Depărtează",
+    "left": "Rotește la stânga",
+    "right": "Rotește la dreapta",
     "help": "Trage ca să rotești. Pentru zoom folosește butoanele, tastele + și − sau ciupirea.",
-    "today": "Astăzi", "future": "Scenariu 2050", "tension": "Ce ar putea merge prost", "close": "Închide orașul", "next": "Orașul următor",
+    "today": "Astăzi",
+    "future": "Scenariu 2050",
+    "tension": "Ce ar putea merge prost",
+    "close": "Închide orașul",
+    "next": "Orașul următor",
     "canvas": "Hartă 3D a Republicii Moldova. Folosește săgețile ca să rotești și tastele + și − pentru zoom.",
     "note": "Conturul și râurile vin din date geografice deschise. Relieful este generalizat și exagerat pe verticală de circa 54 de ori. Traseele sunt schematice.",
     "fallback": "Dispozitivul nu poate afișa harta 3D, așa că vezi versiunea 2D cu aceleași orașe și straturi.",
-    "layer": { "mobility": "Mobilitate", "energy": "Energie", "education": "Educație", "economy": "Economie", "agriculture": "Agricultură", "environment": "Mediu", "culture": "Cultură" }
+    "layer": {
+      "mobility": "Mobilitate",
+      "energy": "Energie",
+      "education": "Educație",
+      "economy": "Economie",
+      "agriculture": "Agricultură",
+      "environment": "Mediu",
+      "culture": "Cultură"
+    },
+    "tours": "Tururi tematice",
+    "tourName": {
+      "all": "Toate orașele",
+      "water": "Apa",
+      "rail": "Calea ferată",
+      "light": "Energia"
+    },
+    "more": "Vezi scenariul orașului",
+    "legend": "Legendă"
   },
   "sim": {
     "title": "Construiește Moldova ta.",
     "lead": "Ai 100 de noduri. Fiecare domeniu primește câte rânduri îi dai, iar din alegerile tale se țese un covor. Nu ajung pentru toate, și asta e ideea.",
-    "left": "Noduri rămase", "leftNone": "Ai folosit tot bugetul", "limit": "Bugetul e epuizat. Scade alt domeniu ca să poți adăuga aici.",
-    "domain": { "edu": "Educație", "health": "Sănătate", "infra": "Infrastructură", "energy": "Energie verde", "agri": "Agricultură", "digital": "Digitalizare", "research": "Cercetare", "culture": "Cultură", "env": "Protecția mediului" },
-    "ind": { "life": "Calitatea vieții", "sustain": "Sustenabilitate", "mobility": "Mobilitate", "access": "Acces la educație", "innovation": "Inovație", "economy": "Dezvoltare economică", "resilience": "Reziliență", "inclusion": "Incluziune socială" },
-    "presets": "Pornește de la un scenariu", "preset": { "balanced": "Moldova echilibrată", "green": "Moldova verde", "digital": "Moldova digitală", "connected": "Moldova conectată", "inclusive": "Moldova incluzivă" },
-    "reset": "Golește covorul", "save": "Salvează pe dispozitiv", "saved": "Salvat pe acest dispozitiv", "restore": "Reia scenariul salvat", "saveFail": "Browserul nu permite salvarea. Folosește linkul scenariului.",
-    "results": "Ce iese din alegerile tale", "resultsLead": "Scoruri de la 0 la 100, utile doar pentru a compara scenarii între ele. Nu sunt prognoze.",
-    "compare": "Compară cu", "mine": "Scenariul tău", "table": "Indicator",
-    "advice": "Ce s-ar schimba", "adv": {
+    "left": "Noduri rămase",
+    "leftNone": "Ai folosit tot bugetul",
+    "limit": "Bugetul e epuizat. Scade alt domeniu ca să poți adăuga aici.",
+    "domain": {
+      "edu": "Educație",
+      "health": "Sănătate",
+      "infra": "Infrastructură",
+      "energy": "Energie verde",
+      "agri": "Agricultură",
+      "digital": "Digitalizare",
+      "research": "Cercetare",
+      "culture": "Cultură",
+      "env": "Protecția mediului"
+    },
+    "ind": {
+      "life": "Calitatea vieții",
+      "sustain": "Sustenabilitate",
+      "mobility": "Mobilitate",
+      "access": "Acces la educație",
+      "innovation": "Inovație",
+      "economy": "Dezvoltare economică",
+      "resilience": "Reziliență",
+      "inclusion": "Incluziune socială"
+    },
+    "presets": "Pornește de la un scenariu",
+    "preset": {
+      "balanced": "Moldova echilibrată",
+      "green": "Moldova verde",
+      "digital": "Moldova digitală",
+      "connected": "Moldova conectată",
+      "inclusive": "Moldova incluzivă"
+    },
+    "reset": "Golește covorul",
+    "save": "Salvează pe dispozitiv",
+    "saved": "Salvat pe acest dispozitiv",
+    "restore": "Reia scenariul salvat",
+    "saveFail": "Browserul nu permite salvarea. Folosește linkul scenariului.",
+    "results": "Ce iese din alegerile tale",
+    "resultsLead": "Scoruri de la 0 la 100, utile doar pentru a compara scenarii între ele. Nu sunt prognoze.",
+    "compare": "Compară cu",
+    "mine": "Scenariul tău",
+    "table": "Indicator",
+    "advice": "Ce s-ar schimba",
+    "adv": {
       "spend": "Următoarele noduri ar conta cel mai mult în {{to}}: media ar crește cu {{gain}} puncte.",
       "shift": "Dacă muți 5 noduri din {{from}} în {{to}}, media crește cu {{gain}} puncte.",
       "pressure": "{{from}} îți ia {{gain}} puncte la {{hits}}. {{to}} ar reduce pierderea.",
       "limit": "{{from}} nu dă tot ce poate, pentru că depinde de {{to}}.",
       "done": "Nicio mutare de 5 noduri nu mai crește sensibil media. De aici încolo contează ce consideri tu important."
     },
-    "how": "Cum calculează simulatorul", "howText": [
+    "how": "Cum calculează simulatorul",
+    "howText": [
       "Este un model educațional, construit de noi pentru acest proiect. Nu a fost validat economic și nu descrie bugetul real al statului.",
       "Primele noduri într-un domeniu aduc cel mai mult; următoarele, tot mai puțin.",
       "Unele domenii depind de altele: digitalizarea și cercetarea de educație, energia și sănătatea de infrastructură, agricultura de mediu.",
       "Unele investiții au un cost: drumurile și agricultura apasă asupra mediului, digitalizarea consumă energie și îi poate lăsa în urmă pe cei fără competențe.",
       "Ce lipsește: timpul, demografia, corupția, contextul extern și diferențele dintre regiuni."
-    ], "weights": "Ponderile modelului",
-    "poster": "Moldova mea în 2050", "posterTitle": "Moldova mea\nîn 2050", "posterLead": "Covorul tău, gata de distribuit. 1080 × 1350 px, potrivit pentru Instagram, Facebook și LinkedIn.",
-    "name": "Numele tău pe poster (opțional)", "make": "Descarcă posterul", "made": "Posterul a fost descărcat", "share": "Distribuie", "copy": "Copiază linkul scenariului", "copied": "Link copiat", "copyFail": "Nu am putut copia. Linkul este în bara de adrese.",
-    "empty": "Dă câteva noduri unui domeniu ca să poți face posterul.", "posterNote": "Scenariu imaginat, nu prognoză. MD.2050, DEN Studio.",
-    "carpetAlt": "Covorul scenariului tău: {{list}}.", "unspent": "{{n}} nealocate"
+    ],
+    "weights": "Ponderile modelului",
+    "poster": "Moldova mea în 2050",
+    "posterTitle": "Moldova mea\nîn 2050",
+    "posterLead": "Covorul tău, gata de distribuit. {{w}} × {{h}} px.",
+    "name": "Numele tău pe poster (opțional)",
+    "make": "Descarcă PNG",
+    "made": "Posterul a fost descărcat",
+    "share": "Distribuie",
+    "copy": "Copiază linkul scenariului",
+    "copied": "Link copiat",
+    "copyFail": "Nu am putut copia. Linkul este în bara de adrese.",
+    "empty": "Dă câteva noduri unui domeniu ca să poți face posterul.",
+    "posterNote": "Scenariu imaginat, nu prognoză. MD.2050, DEN Studio.",
+    "carpetAlt": "Covorul scenariului tău: {{list}}.",
+    "unspent": "{{n}} nealocate",
+    "rel": "Ce depinde de ce",
+    "relHelp": "Linie plină: are nevoie de. Linie întreruptă: apasă asupra. Mai groasă înseamnă mai mult, în scenariul tău.",
+    "needs": "{{a}} are nevoie de {{b}}",
+    "presses": "{{a}} apasă asupra: {{b}}",
+    "saves": "Scenariile tale",
+    "saveName": "Numele scenariului",
+    "saveDefault": "Scenariul {{n}}",
+    "load": "Deschide",
+    "del": "Șterge",
+    "pickCmp": "Compară până la trei scenarii",
+    "noSaves": "Nu ai salvat încă nimic. Scenariile rămân doar pe acest dispozitiv.",
+    "max": "Poți păstra 12 scenarii. Șterge unul ca să salvezi altul.",
+    "format": "Format",
+    "fmt": {
+      "post": "Postare 4:5",
+      "story": "Story 9:16",
+      "wide": "LinkedIn 1,91:1"
+    },
+    "comp": "Compoziție",
+    "cmp": {
+      "carpet": "Covor",
+      "medal": "Medalion",
+      "threads": "Fire"
+    },
+    "makeSvg": "Descarcă SVG",
+    "delta": "{{d}} față de alocarea dinainte"
   },
   "manifest": {
     "title": "Moldova anului 2050 nu începe în 2050. Începe astăzi.",
     "lines": [
-      ["Responsabilitate", "Nimeni nu moștenește un viitor gata făcut. Îl primim în lucru, cu firele încă pe război."],
-      ["Educație", "Un copil care învață azi să întrebe va decide în 2050 ce merită păstrat."],
-      ["Creativitate", "Înainte să fie buget, lege sau șantier, orice loc bun a fost desenul cuiva."],
-      ["Inovație", "Nou nu înseamnă adus de departe. Uneori înseamnă o fântână reparată mai inteligent."],
-      ["Sustenabilitate", "Nistrul, Codrii și cernoziomul nu sunt decor. Sunt condiția pentru tot restul."],
-      ["Comunitate", "Un covor mare nu se țese de unul singur."],
-      ["Identitate", "Vorbim mai multe limbi și avem amintiri diferite. Modelul ține tocmai pentru că firele nu sunt la fel."],
-      ["Curaj", "A imagina o alternativă nu e naivitate. E prima schiță."]
+      [
+        "Responsabilitate",
+        "Nimeni nu moștenește un viitor gata făcut. Îl primim în lucru, cu firele încă pe război."
+      ],
+      [
+        "Educație",
+        "Un copil care învață azi să întrebe va decide în 2050 ce merită păstrat."
+      ],
+      [
+        "Creativitate",
+        "Înainte să fie buget, lege sau șantier, orice loc bun a fost desenul cuiva."
+      ],
+      [
+        "Inovație",
+        "Nou nu înseamnă adus de departe. Uneori înseamnă o fântână reparată mai inteligent."
+      ],
+      [
+        "Sustenabilitate",
+        "Nistrul, Codrii și cernoziomul nu sunt decor. Sunt condiția pentru tot restul."
+      ],
+      [
+        "Comunitate",
+        "Un covor mare nu se țese de unul singur."
+      ],
+      [
+        "Identitate",
+        "Vorbim mai multe limbi și avem amintiri diferite. Modelul ține tocmai pentru că firele nu sunt la fel."
+      ],
+      [
+        "Curaj",
+        "A imagina o alternativă nu e naivitate. E prima schiță."
+      ]
     ],
-    "question": "Tu ce viitor ai construi?", "cta": "Construiește Moldova ta"
+    "question": "Tu ce viitor ai construi?",
+    "cta": "Construiește Moldova ta"
   },
   "sources": {
-    "title": "Surse și metodologie", "lead": "Cifrele despre prezent vin din publicații oficiale. Tot ce ține de 2050 este ficțiune asumată, nu proiect guvernamental sau prognoză.",
-    "org": "Instituție", "doc": "Document", "period": "Perioadă", "accessed": "Consultat",
-    "notes": ["Datele BNS nu includ localitățile din stânga Nistrului și municipiul Bender. Harta arată întregul teritoriu recunoscut internațional.", "Ponderea producției de energie în consum este calculul nostru, pe baza valorilor BNS.", "În reprezentarea cu noduri, valorile sunt rotunjite la cel mai apropiat multiplu de 5 000."]
+    "title": "Surse și metodologie",
+    "lead": "Cifrele despre prezent vin din publicații oficiale. Tot ce ține de 2050 este ficțiune asumată, nu proiect guvernamental sau prognoză.",
+    "org": "Instituție",
+    "doc": "Document",
+    "period": "Perioadă",
+    "accessed": "Consultat",
+    "notes": [
+      "Datele BNS nu includ localitățile din stânga Nistrului și municipiul Bender. Harta arată întregul teritoriu recunoscut internațional.",
+      "Ponderea producției de energie în consum este calculul nostru, pe baza valorilor BNS.",
+      "Numărul de noduri din fiecare grafic este calculat din valoarea afișată. O populație rotunjită la 5 000 de oameni pe nod poate diferi cu cel mult 2 500."
+    ]
   },
-  "footer": { "by": "An independent creative initiative by DEN Studio.", "about": "MD.2050 este gândit și realizat de DEN Studio, studio de design din Moldova. Este un proiect propriu, fără finanțare, parteneri sau susținere instituțională.", "idea": "Identitatea pornește de la scoarța moldovenească: un covor este o imagine construită din decizii mici, repetate. Harta, graficele, iconurile și posterul folosesc același nod.", "status": "Versiune în lucru. Sunt gata introducerea, Moldova astăzi, harta, simulatorul și manifestul.", "top": "Înapoi sus" }
+  "footer": {
+    "by": "An independent creative initiative by DEN Studio.",
+    "about": "MD.2050 este gândit și realizat de DEN Studio, studio de design din Moldova. Este un proiect propriu, fără finanțare, parteneri sau susținere instituțională.",
+    "idea": "Identitatea pornește de la scoarța moldovenească: un covor este o imagine construită din decizii mici, repetate. Harta, graficele, iconurile și posterul folosesc același nod.",
+    "status": "Versiunea 2, în lucru. Poveștile celorlalte personaje și capsula publică urmează.",
+    "top": "Înapoi sus"
+  },
+  "common": {
+    "gain": "Ce câștigăm",
+    "cost": "Ce ne costă",
+    "now": "Astăzi",
+    "then": "Scenariu 2050",
+    "concept": "Ilustrație 3D imaginată de noi, nu fotografie.",
+    "loadFail": "Această parte nu s-a încărcat.",
+    "retry": "Încearcă din nou",
+    "lost": "Grafica 3D s-a oprit. Vezi imaginea statică până repornește."
+  },
+  "cities": {
+    "title": "Șapte orașe, șapte viitoruri diferite.",
+    "lead": "Nu am vrut un oraș de sticlă repetat de șapte ori. Fiecare scenariu pornește de la ce are locul deja: o cetate, un izvor, un pod, vântul.",
+    "pop": "{{v}} mii de locuitori la recensământul din 2024",
+    "pick": "Alege orașul",
+    "onMap": "Vezi pe hartă",
+    "place": "În imagine: {{p}}",
+    "places": {
+      "chisinau": "Porțile Orașului",
+      "balti": "cartier industrial, scenă compusă",
+      "orhei": "Orheiul Vechi, lângă Orhei",
+      "cahul": "sanatoriu și băi termale, scenă compusă",
+      "soroca": "Cetatea Soroca",
+      "ungheni": "gara și podul peste Prut",
+      "comrat": "catedrala și stepa, scenă compusă"
+    },
+    "ideas": {
+      "chisinau": [
+        "Terase plantate pe blocurile în trepte",
+        "Tramvai pe axa bulevardului",
+        "Lifturi și intrări fără praguri",
+        "Fațade izolate, nu demolate"
+      ],
+      "balti": [
+        "Căldura fabricilor încălzește blocurile",
+        "Ateliere deschise spre stradă",
+        "Acoperișuri verzi pe hale",
+        "Balcoane plantate"
+      ],
+      "orhei": [
+        "Parcarea devine luncă",
+        "Autobuz electric la intrare",
+        "Potecă pe creastă, fără beton",
+        "Centru de vizitare îngropat în pantă"
+      ],
+      "cahul": [
+        "Baie termală publică",
+        "Sere încălzite cu apă termală",
+        "Spital de recuperare",
+        "Umbră și bănci pe tot traseul"
+      ],
+      "soroca": [
+        "Promenadă care poate fi inundată",
+        "Scenă în trepte lângă ziduri",
+        "Navetă electrică pe Nistru",
+        "Strada din față, fără mașini"
+      ],
+      "ungheni": [
+        "Tren electric direct",
+        "Peron acoperit cu panouri",
+        "Trecere la același nivel",
+        "Clădirea gării, restaurată"
+      ],
+      "comrat": [
+        "Parc eolian al comunității",
+        "Oi sub panouri solare",
+        "Școală în mai multe limbi",
+        "Piață umbrită în fața catedralei"
+      ]
+    }
+  },
+  "portal": {
+    "title": "Mută timpul cu mâna ta.",
+    "lead": "Trage de an. Nimic nu se schimbă dintr-odată: un copac plantat în 2029 abia face umbră în 2035.",
+    "year": "Anul",
+    "place": "Locul",
+    "play": "Pornește timpul",
+    "pause": "Oprește timpul",
+    "spec": "Scenariu speculativ. Nu este un proiect aprobat și nici o predicție.",
+    "changed": "Cât din scenă s-a schimbat față de 2026",
+    "alt": "{{p}} în anul {{y}}. {{c}}",
+    "tag": {
+      "building": "Clădiri",
+      "transport": "Transport",
+      "green": "Vegetație",
+      "energy": "Energie",
+      "space": "Spațiu public",
+      "tech": "Tehnologie"
+    },
+    "places": {
+      "boulevard": "Bulevardul Ștefan cel Mare, Chișinău",
+      "village": "Un sat moldovenesc",
+      "gates": "Porțile Orașului, Chișinău",
+      "station": "Gara Ungheni"
+    },
+    "text": {
+      "boulevard": [
+        "Troleibuze, mașini parcate, umbră puțină. Arcul de Triumf privește peste patru benzi de trafic.",
+        "Primii copaci noi. Câteva locuri de parcare dispar și apar primele nemulțumiri.",
+        "Blocurile din spate primesc izolație și balcoane plantate. Traficul scade, încet.",
+        "Asfaltul face loc pietrei și tramvaiului. Anul cel mai greu: șantier, praf, răbdare.",
+        "Apa curge din nou la suprafață. Copiii o folosesc altfel decât au prevăzut arhitecții.",
+        "Copacii plantați în 2028 sunt mari. Se aud oameni, nu motoare."
+      ],
+      "village": [
+        "O casă goală în mijlocul satului. Drum de pământ, fântână, vie.",
+        "Cineva se întoarce și începe să repare casa goală.",
+        "Drumul e pavat, microbuzul electric vine la ore fixe. Fântâna rămâne.",
+        "Atelierul de țesut se deschide în șopronul comun. Firele electrice trec în pământ.",
+        "Aproape fiecare acoperiș produce curent. Surplusul plătește iluminatul străzii.",
+        "Satul nu e mai mare. Dar seara sunt lumini în toate casele."
+      ],
+      "gates": [
+        "Intrarea în oraș este o șosea. Blocurile în trepte o privesc de sus.",
+        "Un rând de copaci pe fiecare parte. Mașinile sunt aproape la fel de multe.",
+        "Pistă de biciclete și primele terase plantate, pe treptele de jos.",
+        "Tramvaiul ajunge la aeroport. Jumătate din șosea devine gazon.",
+        "Livezile de pe blocuri dau primele fructe. Administratorii învață să ude pomi.",
+        "Poarta orașului arată, în sfârșit, ca o poartă."
+      ],
+      "station": [
+        "Un tren diesel, un peron, multă așteptare.",
+        "Clădirea gării este restaurată. Trenurile, încă nu.",
+        "Stâlpii noi anunță electrificarea. Al doilea peron este gata.",
+        "Primul tren electric. Peronul are umbră și produce curent.",
+        "Oamenii lasă bicicleta și pleacă la lucru peste Prut, apoi se întorc seara.",
+        "Podul vechi e tot acolo. Doar că acum trece cineva pe el la fiecare oră."
+      ]
+    }
+  },
+  "mobility": {
+    "title": "O stradă are doar atâția metri. Împarte-i.",
+    "now": "În 2025, transportul public a dus {{p}} milioane de pasageri, dintre care {{t}} milioane cu troleibuzul și doar {{r}} milioane cu trenul. {{d}} de oameni au murit în accidente rutiere.",
+    "vision": "În scenariul nostru, intrarea în Chișinău nu mai e o șosea. Un tramvai trece la patru minute, iar un copil de zece ani poate traversa singur.",
+    "toolTitle": "Redesenează strada",
+    "toolHelp": "Opt benzi de câte 3 metri. Apasă pe o bandă ca să-i schimbi folosința.",
+    "mode": {
+      "car": "Mașini",
+      "bus": "Autobuz pe banda lui",
+      "tram": "Tramvai",
+      "bike": "Biciclete",
+      "walk": "Trotuar",
+      "tree": "Copaci"
+    },
+    "lane": "Banda {{n}}: {{m}}",
+    "cap": "{{a}}–{{b}} de oameni pe oră",
+    "capNote": "Capacitate teoretică la vârf, însumată pe benzi. O bandă de copaci nu transportă pe nimeni, dar face restul străzii suportabil vara.",
+    "presetNow": "Ca o șosea",
+    "presetThen": "Ca în scenariu",
+    "gain": "Mai mulți oameni încap pe aceeași lățime. Aer mai curat, drumuri mai sigure, timp previzibil.",
+    "cost": "Ani de șantier. Cei care depind de mașină, mai ales de la țară, au nevoie întâi de o alternativă care chiar vine."
+  },
+  "compare": {
+    "title": "Același loc. Aceeași privire. Alți ani.",
+    "lead": "Trage linia dintre 2026 și 2050. Ambele imagini sunt ilustrații 3D făcute de noi: prima pornește de la cum arată locul azi, a doua este imaginată.",
+    "slider": "Cât se vede din 2050",
+    "left": "2026, după realitate",
+    "right": "2050, imaginat",
+    "pick": "Alege locul",
+    "name": {
+      "gates": "Porțile Orașului",
+      "boulevard": "Bulevardul Ștefan cel Mare",
+      "orhei": "Orheiul Vechi",
+      "soroca": "Cetatea Soroca",
+      "village": "Un sat",
+      "station": "O gară",
+      "school": "O școală",
+      "farm": "O gospodărie agricolă"
+    },
+    "text": {
+      "gates": "Șase benzi devin două. Treptele blocurilor devin grădini.",
+      "boulevard": "Arcul și Catedrala rămân neschimbate. Se schimbă tot ce le separă de oameni.",
+      "orhei": "Cel mai bun proiect aici e cel care abia se vede.",
+      "soroca": "Zidurile sunt aceleași. Drumul din față devine loc de stat.",
+      "village": "Casa părăsită din mijloc are din nou lumină.",
+      "station": "Clădirea veche, tren nou, umbră pe peron.",
+      "school": "Asfaltul din curte devine grădină, iar gardul dispare.",
+      "farm": "Un câmp cu o singură cultură devine un câmp cu mai multe planuri de rezervă."
+    }
+  },
+  "energy": {
+    "title": "Soarele apune la 17. Cina se gătește la 19.",
+    "now": "În 2025, producția primară a acoperit {{p}}% din consumul de energie electrică. În medie, țara consumă {{m}} MW în fiecare clipă.",
+    "vision": "În Comrat, vântul de seară ține luminile aprinse, iar cooperativa care deține turbinele repară școala din ce câștigă.",
+    "toolTitle": "Încearcă să acoperi o zi întreagă",
+    "solar": "Solar instalat",
+    "wind": "Eolian instalat",
+    "store": "Stocare",
+    "flex": "Consum mutat la prânz",
+    "cloud": "Zi înnorată",
+    "calm": "Fără vânt",
+    "covered": "{{p}}% din consumul zilei, acoperit local",
+    "gap": "Cel mai greu e la ora {{h}}: lipsesc {{m}} MW.",
+    "ok": "Consumul zilei e acoperit. Acum încearcă fără vânt.",
+    "waste": "Surplus nefolosit: {{m}} MWh.",
+    "need": "Consum",
+    "made": "Produs și stocat",
+    "chart": "Consumul și acoperirea pe ore, în MW",
+    "note": "Consumul mediu vine din datele BNS. Forma zilei, randamentele și capacitățile sunt ipoteze educaționale.",
+    "gain": "Facturi mai puțin dependente de crize externe și venituri care rămân în comunitate.",
+    "cost": "Peisajul se schimbă. Rețeaua și bateriile costă, iar metalele din ele vin de undeva."
+  },
+  "edu": {
+    "title": "Din 100 de elevi, {{n}} trec pragul la matematică.",
+    "now": "Atât arată testul PISA 2025 pentru elevii de 15 ani, față de {{o}} în media OCDE. La citire trec {{r}}, la științe {{s}}. Rezultatele sunt cam aceleași ca în 2022.",
+    "waffle": "{{n}} din 100 de elevi ating cel puțin nivelul 2 la matematică",
+    "math": "Matematică",
+    "read": "Citire",
+    "sci": "Științe",
+    "md": "Moldova",
+    "oecd": "Media OCDE",
+    "vision": "Școala din scenariu nu are ecrane peste tot. Are profesori cu timp, o curte în care se învață și uși deschise satului după ore.",
+    "toolTitle": "Țese o săptămână de școală",
+    "toolHelp": "Săptămâna are loc pentru cinci fire. Alege-le și uită-te la ce ai lăsat pe dinafară.",
+    "left": "Ai lăsat pe dinafară: {{l}}.",
+    "full": "Săptămâna e plină. Scoate un fir ca să adaugi altul.",
+    "count": "{{n}} din 5 fire",
+    "threads": [
+      "Matematică cu probleme reale",
+      "Citit pe îndelete",
+      "Laborator și grădină",
+      "Meșteșug și reparat",
+      "O limbă a vecinului",
+      "Muzică și dans",
+      "Dezbatere",
+      "Programare",
+      "Timp liber, neplanificat",
+      "Sănătate și emoții"
+    ],
+    "gain": "Copii care știu să pună întrebări și un sat care are iar un loc comun.",
+    "cost": "Profesorii trebuie plătiți ca atare. Rezultatele se văd după zece ani, nu după un mandat."
+  },
+  "agri": {
+    "title": "Un an bun, un an rău. Același câmp.",
+    "now": "Recolta de cereale a scăzut cu {{d}}% între 2023 și 2024, de la {{a}} la {{b}} mii de tone. În 2025 a urcat la {{c}}. {{e}}% dintre cei ocupați, între 20 și 64 de ani, lucrează în agricultură.",
+    "vision": "Pe câmpul din scenariu nu crește un singur lucru. Pomii țin umbra, leguminoasele hrănesc solul, iar oile pasc sub panouri.",
+    "toolTitle": "Plantează, apoi adu seceta",
+    "toolHelp": "Alege ce plantezi și apasă pe parcele. Pomii și apa își ajută vecinii, dar ocupă loc.",
+    "crop": {
+      "grain": "Cereale",
+      "legume": "Leguminoase",
+      "tree": "Pomi",
+      "water": "Apă"
+    },
+    "plot": "Parcela {{r}}.{{c}}: {{k}}",
+    "good": "An ploios",
+    "dry": "An secetos",
+    "weather": "Vremea",
+    "keep": "Pe secetă păstrezi {{p}}% din recoltă.",
+    "mono": "Doar cereale",
+    "mix": "Câmp amestecat",
+    "note": "Joc educațional. Punctele sunt ipoteze simple, nu randamente agronomice.",
+    "gain": "Un an rău nu mai înseamnă un an pierdut. Solul rămâne pe loc.",
+    "cost": "În anii buni produci mai puțin. Pomii dau roade târziu, iar arendașul pe trei ani nu-i va planta."
+  },
+  "economy": {
+    "title": "Urmărește 100 de lei.",
+    "now": "Exporturile de servicii IT către Uniunea Europeană au ajuns la {{i}} milioane de euro în 2025, de la {{j}} în 2024. Salariul mediu brut a fost de {{w}} lei; în informații și comunicații, {{t}}.",
+    "vision": "La Bălți, o fabrică vinde un obiect și promite să-l repare douăzeci de ani. Ideea, desenul și reparația rămân aici, nu doar munca de asamblare.",
+    "toolTitle": "Câți rămân aici?",
+    "toolHelp": "Un client plătește 100 de lei pe un obiect. Apasă pe fiecare etapă ca să decizi unde se face.",
+    "here": "aici",
+    "away": "în altă parte",
+    "stay": "{{n}} lei rămân în țară",
+    "steps": [
+      "Materie primă",
+      "Asamblare",
+      "Design",
+      "Marcă și ambalaj",
+      "Transport",
+      "Vânzare",
+      "Reparație"
+    ],
+    "note": "Împărțirea celor 100 de lei este ipotetică și diferă mult de la un produs la altul.",
+    "gain": "Slujbe pentru care merită să te întorci și lucruri care nu ajung la gunoi după un an.",
+    "cost": "Produsele costă mai mult la început. Unele meserii dispar înainte ca altele să apară."
+  },
+  "health": {
+    "title": "Cât de departe e un doctor?",
+    "now": "La 10 000 de locuitori reveneau {{d}} de medici în 2025 și {{n}} de asistenți și alt personal medical mediu. O femeie trăiește în medie {{f}} ani, un bărbat {{m}}.",
+    "vision": "La Cahul, recuperarea după un accident începe în apa caldă de sub oraș. Consultația se poate face de acasă, dar cineva vine și la ușă.",
+    "toolTitle": "Pune cinci centre de sănătate pe hartă",
+    "toolHelp": "Apasă pe hartă sau alege un oraș. Zona luminoasă e la cel mult 25 km în linie dreaptă.",
+    "cover": "{{p}}% din teritoriu la cel mult 25 km",
+    "left": "Mai ai {{n}} centre",
+    "clear": "Ia-le de la capăt",
+    "best": "Arată o așezare foarte bună",
+    "note": "Calculat pe geografia reală a hărții. Distanță în linie dreaptă, pe suprafață, nu pe populație sau pe drumuri.",
+    "map": "Harta Moldovei cu {{n}} centre plasate",
+    "gain": "Un drum de o oră devine o plimbare. Boala se vede mai devreme.",
+    "cost": "Datele despre corpul tău ajung în mai multe mâini. Cine le vede și cine poate spune nu?",
+    "doctors": "Medici",
+    "nurses": "Personal medical mediu"
+  },
+  "culture": {
+    "title": "Un model rămâne viu doar dacă cineva îl schimbă.",
+    "now": "Meșteșugul scoarței din România și Republica Moldova este din 2016 pe lista UNESCO a patrimoniului imaterial. Muzeele din Moldova au avut {{m}} mii de vizitatori în 2025, față de {{n}} mii în 2022.",
+    "vision": "În fiecare sat din scenariu există un război de țesut folosit. Lângă modelele bunicilor apar altele: un tramvai, o turbină, numele cuiva plecat.",
+    "toolTitle": "Țese modelul tău",
+    "toolHelp": "Desenează un sfert. Războiul îl oglindește, ca la o scoarță.",
+    "color": "Culoarea firului",
+    "colors": [
+      "Verde pădure",
+      "Lime",
+      "Fildeș",
+      "Cer",
+      "Carbon"
+    ],
+    "knot": "Rândul {{r}}, nodul {{c}}: {{k}}",
+    "clear": "Golește",
+    "surprise": "Alt model",
+    "save": "Descarcă modelul",
+    "alt": "Covor făcut din modelul tău repetat",
+    "gain": "Un limbaj pe care îl recunoști oriunde ai fi, inclusiv din diaspora.",
+    "cost": "Când totul devine suvenir, modelul se golește de sens. Meșterii trebuie plătiți, nu doar fotografiați.",
+    "visits": "Vizitatori la muzee, mii"
+  },
+  "day": {
+    "title": "Ana are azi zece ani.",
+    "lead": "În 2050 va avea 34 și va preda la o școală de lângă Soroca. Ana e un personaj fictiv. Copiii de zece ani, nu.",
+    "start": "Începe ziua",
+    "next": "Mai departe",
+    "prev": "Înapoi",
+    "again": "Ia ziua de la capăt",
+    "who": "Personajul",
+    "teacher": "Ana, profesoară",
+    "soon": "Studentul, designerul, antreprenorul, fermierul și medicul sunt pregătiți în structură, dar poveștile lor nu sunt scrise încă.",
+    "choose": "Ce face Ana?",
+    "hours": "Orele zilei",
+    "steps": [
+      {
+        "h": "07:00",
+        "scene": "village",
+        "t": "Casa bunicilor",
+        "p": "Casa a stat goală unsprezece ani. Ana a reparat-o cu părinții, întâi acoperișul, apoi podeaua. Dimineața, pereții de lut încă țin răcoarea nopții.",
+        "d": "— Mamă, ai luat pastila?\n— Am luat-o. M-a întrebat și casa. Și ceasul. Acum și tu."
+      },
+      {
+        "h": "08:00",
+        "scene": "soroca",
+        "t": "Pe Nistru",
+        "p": "Microbuzul ajunge în nouă minute. Naveta de pe râu, în douăzeci și cinci, dar pe ea urcă și elevii de pe celălalt mal.",
+        "d": "— Doamna Ana! Azi veniți cu noi?",
+        "c": [
+          {
+            "a": "Urcă pe navetă",
+            "r": "Ajunge cu cinci minute întârziere și cu o poveste pe care n-ar fi aflat-o altfel: bunicul lui Mihai a țesut covorul din cancelarie.",
+            "s": "A mers încet și a aflat ceva."
+          },
+          {
+            "a": "Ia microbuzul",
+            "r": "Ajunge prima. Are timp să ude răsadurile și să bea o cafea în liniște. Elevii de pe celălalt mal o salută prin geam.",
+            "s": "A ajuns devreme și a avut un moment al ei."
+          }
+        ]
+      },
+      {
+        "h": "09:00",
+        "scene": "school",
+        "t": "Ora de istorie",
+        "p": "Tema de azi: „Cum arăta satul în 2026”. Asistentul școlii propune să înregistreze discuția, ca să-i ajute pe cei care rămân în urmă.",
+        "d": "— Și ce se întâmplă cu înregistrarea după? întreabă Daria.",
+        "c": [
+          {
+            "a": "Acceptă înregistrarea",
+            "r": "Doi elevi absenți recuperează lecția seara. Dar astăzi se vorbește mai prudent decât de obicei.",
+            "s": "A ajutat doi absenți; clasa a vorbit mai puțin liber."
+          },
+          {
+            "a": "Lasă ora neînregistrată",
+            "r": "Ion povestește de ce au plecat ai lui în 2027. N-ar fi spus-o unei mașini. Ana îi va explica lecția Ilenei la telefon.",
+            "s": "A păstrat o poveste între oameni."
+          }
+        ]
+      },
+      {
+        "h": "12:00",
+        "scene": "farm",
+        "t": "Prânz pe câmp",
+        "p": "Clasa mănâncă la ferma lui Vasile, printre rânduri de pomi. E al treilea an uscat la rând. Grâul e slab, dar nucile și năutul au ținut.",
+        "d": "— Tata zicea că-s nebun, că pun nuci pentru alții.\n— Și?\n— Și acum „alții” mănâncă aici."
+      },
+      {
+        "h": "15:00",
+        "scene": "cahul",
+        "t": "Mama, de la distanță",
+        "p": "Mama Anei face recuperare la Cahul, la 300 de kilometri. Clinica cere acces la datele ceasului ei, zi și noapte, ca să poată interveni repede.",
+        "d": "— Tu hotărăști, zice mama. Eu oricum nu dorm.",
+        "c": [
+          {
+            "a": "Cere acces limitat",
+            "r": "Doar pulsul, doar până la externare. Formularul există, dar Ana îl găsește după patruzeci de minute.",
+            "s": "A pus o limită, cu efort."
+          },
+          {
+            "a": "Acceptă tot",
+            "r": "Clinica sună peste o oră: un puls neobișnuit, nimic grav. Ana răsuflă ușurată și se întreabă cine mai vede graficul.",
+            "s": "A ales liniștea și a dat ceva la schimb."
+          }
+        ]
+      },
+      {
+        "h": "18:00",
+        "scene": "soroca",
+        "t": "Lângă cetate",
+        "p": "Pe treptele de lângă ziduri, oamenii repară un covor din 1931. Lipsește un colț. Se vorbește română, ucraineană, rusă, romani.",
+        "d": "— Punem ce a fost sau punem ce suntem?",
+        "c": [
+          {
+            "a": "Reface modelul vechi",
+            "r": "Nodurile se potrivesc atât de bine, încât nimeni nu va ști unde a fost golul. Doar ei.",
+            "s": "A păstrat un model întreg."
+          },
+          {
+            "a": "Țese ceva nou",
+            "r": "În colț apar o navetă, un nuc și șapte inițiale. Peste o sută de ani, cineva va încerca să le dateze.",
+            "s": "A lăsat un semn nou în unul vechi."
+          }
+        ]
+      },
+      {
+        "h": "22:00",
+        "scene": "village",
+        "t": "Lumini",
+        "p": "Din pragul casei, Ana numără ferestrele aprinse. Când avea zece ani erau patru. Acum trebuie să o ia de la capăt de două ori.",
+        "d": "Viitorul n-a venit. L-au făcut, prost pe alocuri, oamenii de aici."
+      }
+    ],
+    "recap": "Ziua Anei, așa cum ai ales-o"
+  },
+  "capsule": {
+    "title": "Ce ai vrea să găsești în Moldova anului 2050?",
+    "lead": "Fiecare răspuns devine un nod. Țesătura e goală până o umplem.",
+    "local": "Mod local: mesajele rămân doar pe acest dispozitiv. Nu sunt trimise și nu le vede nimeni altcineva.",
+    "remote": "Mesajele apar în țesătură după ce le citește un moderator.",
+    "msg": "Mesajul tău",
+    "chars": "{{n}} din {{m}} de caractere",
+    "cat": "Despre ce este",
+    "cats": {
+      "place": "Locuri",
+      "people": "Oameni",
+      "nature": "Natură",
+      "work": "Muncă",
+      "memory": "Amintiri",
+      "other": "Altceva"
+    },
+    "name": "Prenume (opțional)",
+    "anon": "Anonim",
+    "privacy": "Nu scrie telefoane, adrese sau alte date personale.",
+    "send": "Țese mesajul",
+    "okLocal": "Nodul tău e în țesătură, pe acest dispozitiv.",
+    "okRemote": "Mesajul a fost trimis la moderare.",
+    "err": {
+      "short": "Scrie cel puțin 10 caractere.",
+      "long": "Mesajul e prea lung.",
+      "link": "Mesajul nu poate conține linkuri.",
+      "personal": "Pare că ai scris un telefon sau un e-mail. Scoate-l înainte de a continua.",
+      "spam": "Mesajul pare repetitiv. Rescrie-l cu cuvintele tale.",
+      "rate": "Ai trimis deja câteva mesaje. Încearcă peste o oră.",
+      "net": "Mesajul nu a fost trimis. Verifică legătura la internet și încearcă din nou."
+    },
+    "empty": "Încă niciun nod. Al tău ar fi primul.",
+    "fabric": "Țesătura mesajelor: {{n}} noduri",
+    "knot": "Mesaj despre {{c}}, de la {{w}}",
+    "del": "Scoate nodul",
+    "card": "Descarcă cardul",
+    "share": "Distribuie cardul",
+    "preview": "Previzualizare",
+    "placeholder": "O bancă la umbră, lângă Nistru.",
+    "themes": "Temele, până acum"
+  }
 }

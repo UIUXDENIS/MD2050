@@ -1,94 +1,789 @@
 {
-  "meta": { "title": "MD.2050: Designing Tomorrow", "desc": "An interactive journey through what the Republic of Moldova could become by 2050. An independent creative initiative by DEN Studio." },
+  "meta": {
+    "title": "MD.2050: Designing Tomorrow",
+    "desc": "An interactive journey through what the Republic of Moldova could become by 2050. An independent creative initiative by DEN Studio."
+  },
   "skipToContent": "Skip to content",
-  "nav": { "label": "Chapters", "today": "Moldova today", "map": "The map", "sim": "The simulator", "manifest": "Manifesto", "sources": "Sources", "lang": "Language", "menu": "Menu", "close": "Close", "progress": "How far you have explored" },
-  "sound": { "on": "Turn sound on", "off": "Turn sound off", "volume": "Volume" },
-  "hero": { "title": "The future isn’t something we wait for. It’s something we build.", "sub": "An interactive journey through what the Republic of Moldova could become by 2050.", "cta": "Explore the future", "skip": "Skip intro", "replay": "Replay intro", "concept": "The city shown here is an imagined scenario.", "mapAlt": "A relief map of Moldova woven from knots, with Chișinău’s City Gates rising above the capital." },
+  "nav": {
+    "label": "Chapters",
+    "today": "Moldova today",
+    "map": "3D map",
+    "sim": "The simulator",
+    "manifest": "Manifesto",
+    "sources": "Sources",
+    "lang": "Language",
+    "menu": "Menu",
+    "close": "Close",
+    "progress": "How far you have explored",
+    "index": "Contents",
+    "cities": "Cities of the future",
+    "portal": "Time Portal",
+    "mobility": "Mobility",
+    "compare": "Now and then",
+    "energy": "Energy and nature",
+    "edu": "Education",
+    "agri": "Farming",
+    "economy": "Economy and technology",
+    "health": "Health",
+    "culture": "Culture and identity",
+    "day": "A day in 2050",
+    "capsule": "Time capsule"
+  },
+  "sound": {
+    "on": "Turn sound on",
+    "off": "Turn sound off",
+    "volume": "Volume"
+  },
+  "hero": {
+    "title": "The future isn’t something we wait for. It’s something we build.",
+    "sub": "An interactive journey through what the Republic of Moldova could become by 2050.",
+    "cta": "Explore the future",
+    "skip": "Skip intro",
+    "replay": "Replay intro",
+    "concept": "The city shown here is an imagined scenario.",
+    "mapAlt": "A relief map of Moldova woven from knots, with Chișinău’s City Gates rising above the capital.",
+    "loading": "Weaving the map"
+  },
   "today": {
     "title": "Before 2050, let’s count what we have.",
     "lead": "Every knot in the fabric below stands for 5,000 people. Change the question and the same country takes on a different colour.",
-    "modes": { "all": "How many we are", "area": "Where we live", "loss": "How many we lost" },
+    "modes": {
+      "all": "How many we are",
+      "area": "Where we live",
+      "loss": "How many we lost"
+    },
     "modesLabel": "Choose a question",
-    "all": { "big": "2,409.2 thousand", "text": "people usually lived in the country at the 2024 census.", "alt": "482 knots, each standing for 5,000 people." },
-    "area": { "big": "53.6% rural", "text": "1,290.2 thousand people live in villages and 1,119.0 thousand in towns. The statistics bureau calls Moldova practically the most rural country in Europe.", "alt": "258 rural knots and 224 urban knots.", "rural": "Village", "urban": "Town" },
-    "loss": { "big": "−49.9 thousand", "text": "people in two years: from 2,415.5 thousand on 1 January 2024 to 2,365.6 thousand on 1 January 2026. Ten knots come loose from the edge.", "alt": "483 knots, 10 of them loose.", "lost": "Lost in two years" },
+    "all": {
+      "big": "{{v}} thousand",
+      "text": "people usually lived in the country at the 2024 census.",
+      "alt": "{{n}} knots, each standing for {{k}} people."
+    },
+    "area": {
+      "big": "{{p}}% rural",
+      "text": "{{r}} thousand people live in villages and {{u}} thousand in towns. The statistics bureau calls Moldova practically the most rural country in Europe.",
+      "alt": "{{r}} rural knots and {{u}} urban knots.",
+      "rural": "Village",
+      "urban": "Town"
+    },
+    "loss": {
+      "big": "−{{v}} thousand",
+      "text": "people in two years: from {{a}} thousand on 1 January 2024 to {{b}} thousand on 1 January 2026. {{n}} knots come loose from the edge.",
+      "alt": "{{t}} knots, {{n}} of them loose.",
+      "lost": "Lost in two years"
+    },
     "migTitle": "Departures are slowing, but they haven’t stopped.",
     "migText": "Net migration in thousands of people. Each hanging thread is a thousand more people who left than arrived.",
     "powerTitle": "We generate just over a quarter of the electricity we use.",
     "powerText": "Primary production against gross domestic electricity consumption, in GWh. Production fell to 651 GWh in 2024 and recovered to 1,163 in 2025.",
-    "powerMade": "Generated", "powerUsed": "Consumed", "powerRatio": "{{v}}% of use",
+    "powerMade": "Generated",
+    "powerUsed": "Consumed",
+    "powerRatio": "{{v}}% of use",
     "ren": "Renewables made up 20.8% of gross final energy consumption in 2024, down from 23.0% in 2023.",
     "lifeTitle": "On average, women live almost nine years longer than men.",
-    "lifeText": "Life expectancy at birth, in years.", "men": "Men", "women": "Women",
-    "pupilsTitle": "More pupils and students", "pupilsUnit": "thousand, 2025/26 school year",
-    "passTitle": "More people on public transport", "passUnit": "million passengers in 2025",
-    "netTitle": "More people online", "netUnit": "broadband subscribers per 100 inhabitants, 2025",
-    "agriTitle": "The harvest follows the weather", "agriText": "Output in thousand tonnes. The gap between a good year and a dry one shows how exposed farming is.", "cereals": "Cereals and pulses", "grapes": "Grapes",
-    "gdpTitle": "The economy in 2025", "gdpUnit": "billion lei, nominal GDP", "gdpText": "Up 2.4% in real terms on 2024. That is 149,752 lei per person.",
-    "natTitle": "Protected nature", "natUnit": "of key biodiversity areas are protected, 2025",
+    "lifeText": "Life expectancy at birth, in years.",
+    "men": "Men",
+    "women": "Women",
+    "pupilsTitle": "More pupils and students",
+    "pupilsUnit": "thousand, 2025/26 school year",
+    "passTitle": "More people on public transport",
+    "passUnit": "million passengers in 2025",
+    "netTitle": "More people online",
+    "netUnit": "broadband subscribers per 100 inhabitants, 2025",
+    "agriTitle": "The harvest follows the weather",
+    "agriText": "Output in thousand tonnes. The gap between a good year and a dry one shows how exposed farming is.",
+    "cereals": "Cereals and pulses",
+    "grapes": "Grapes",
+    "gdpTitle": "The economy in 2025",
+    "gdpUnit": "billion lei, nominal GDP",
+    "gdpText": "Up 2.4% in real terms on 2024. That is 149,752 lei per person.",
+    "natTitle": "Protected nature",
+    "natUnit": "of key biodiversity areas are protected, 2025",
     "missing": "Air quality, GDP by sector and road condition are missing. We found no recent figure for them that we could check directly at an official source, so we list them as unavailable.",
-    "source": "Source", "table": "See the data as a table", "year": "Year"
+    "source": "Source",
+    "table": "See the data as a table",
+    "year": "Year",
+    "axis": "The axis starts at 64, not zero.",
+    "natAlt": "{{n}} of {{t}} knots",
+    "trolley": "Trolleybuses",
+    "rail": "Rail",
+    "deaths": "Road deaths"
   },
   "map": {
     "title": "A country you can turn in your hands.",
-    "lead": "Pick a town to see what it might become, or take the tour. Everything in lime is imagined; everything in white exists.",
-    "tour": "Start the tour", "tourStop": "Stop the tour", "overview": "Whole country", "view3d": "3D", "view2d": "2D", "viewLabel": "Map type",
-    "cities": "Towns", "layers": "Layers", "real": "Exists", "concept": "Imagined",
-    "zoomIn": "Zoom in", "zoomOut": "Zoom out", "left": "Rotate left", "right": "Rotate right",
+    "lead": "Pick a town to see what it might become, or take a tour. White squares exist. Lime diamonds are imagined.",
+    "tour": "All seven towns",
+    "tourStop": "Stop the tour",
+    "overview": "Whole country",
+    "view3d": "3D",
+    "view2d": "2D",
+    "viewLabel": "Map type",
+    "cities": "Towns",
+    "layers": "Layers",
+    "real": "Exists",
+    "concept": "Imagined",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "left": "Rotate left",
+    "right": "Rotate right",
     "help": "Drag to rotate. To zoom, use the buttons, the + and − keys, or pinch.",
-    "today": "Today", "future": "2050 scenario", "tension": "What could go wrong", "close": "Close town", "next": "Next town",
+    "today": "Today",
+    "future": "2050 scenario",
+    "tension": "What could go wrong",
+    "close": "Close town",
+    "next": "Next town",
     "canvas": "3D map of the Republic of Moldova. Use the arrow keys to rotate and + and − to zoom.",
     "note": "The outline and rivers come from open geographic data. Relief is generalised and vertically exaggerated about 54 times. Routes are schematic.",
     "fallback": "This device can’t show the 3D map, so here is the 2D version with the same towns and layers.",
-    "layer": { "mobility": "Mobility", "energy": "Energy", "education": "Education", "economy": "Economy", "agriculture": "Agriculture", "environment": "Environment", "culture": "Culture" }
+    "layer": {
+      "mobility": "Mobility",
+      "energy": "Energy",
+      "education": "Education",
+      "economy": "Economy",
+      "agriculture": "Agriculture",
+      "environment": "Environment",
+      "culture": "Culture"
+    },
+    "tours": "Themed tours",
+    "tourName": {
+      "all": "All seven towns",
+      "water": "Water",
+      "rail": "The railway",
+      "light": "Energy"
+    },
+    "more": "See the town’s scenario",
+    "legend": "Legend"
   },
   "sim": {
     "title": "Build your Moldova.",
     "lead": "You have 100 knots. Each field gets as many rows as you give it, and your choices weave a carpet. There aren’t enough for everything, and that is the point.",
-    "left": "Knots left", "leftNone": "You’ve used the whole budget", "limit": "The budget is spent. Lower another field to add more here.",
-    "domain": { "edu": "Education", "health": "Health", "infra": "Infrastructure", "energy": "Green energy", "agri": "Agriculture", "digital": "Digitalisation", "research": "Research", "culture": "Culture", "env": "Environment" },
-    "ind": { "life": "Quality of life", "sustain": "Sustainability", "mobility": "Mobility", "access": "Access to education", "innovation": "Innovation", "economy": "Economic growth", "resilience": "Resilience", "inclusion": "Social inclusion" },
-    "presets": "Start from a scenario", "preset": { "balanced": "Balanced Moldova", "green": "Green Moldova", "digital": "Digital Moldova", "connected": "Connected Moldova", "inclusive": "Inclusive Moldova" },
-    "reset": "Clear the carpet", "save": "Save on this device", "saved": "Saved on this device", "restore": "Restore saved scenario", "saveFail": "This browser won’t allow saving. Use the scenario link instead.",
-    "results": "What your choices lead to", "resultsLead": "Scores from 0 to 100, useful only for comparing scenarios with each other. They are not forecasts.",
-    "compare": "Compare with", "mine": "Your scenario", "table": "Indicator",
-    "advice": "What would change", "adv": {
+    "left": "Knots left",
+    "leftNone": "You’ve used the whole budget",
+    "limit": "The budget is spent. Lower another field to add more here.",
+    "domain": {
+      "edu": "Education",
+      "health": "Health",
+      "infra": "Infrastructure",
+      "energy": "Green energy",
+      "agri": "Agriculture",
+      "digital": "Digitalisation",
+      "research": "Research",
+      "culture": "Culture",
+      "env": "Environment"
+    },
+    "ind": {
+      "life": "Quality of life",
+      "sustain": "Sustainability",
+      "mobility": "Mobility",
+      "access": "Access to education",
+      "innovation": "Innovation",
+      "economy": "Economic growth",
+      "resilience": "Resilience",
+      "inclusion": "Social inclusion"
+    },
+    "presets": "Start from a scenario",
+    "preset": {
+      "balanced": "Balanced Moldova",
+      "green": "Green Moldova",
+      "digital": "Digital Moldova",
+      "connected": "Connected Moldova",
+      "inclusive": "Inclusive Moldova"
+    },
+    "reset": "Clear the carpet",
+    "save": "Save on this device",
+    "saved": "Saved on this device",
+    "restore": "Restore saved scenario",
+    "saveFail": "This browser won’t allow saving. Use the scenario link instead.",
+    "results": "What your choices lead to",
+    "resultsLead": "Scores from 0 to 100, useful only for comparing scenarios with each other. They are not forecasts.",
+    "compare": "Compare with",
+    "mine": "Your scenario",
+    "table": "Indicator",
+    "advice": "What would change",
+    "adv": {
       "spend": "Your next knots would count most in {{to}}: the average would rise by {{gain}} points.",
       "shift": "Move 5 knots from {{from}} to {{to}} and the average rises by {{gain}} points.",
       "pressure": "{{from}} costs you {{gain}} points of {{hits}}. {{to}} would reduce the loss.",
       "limit": "{{from}} is held back because it depends on {{to}}.",
       "done": "No 5-knot move raises the average much further. From here on, it’s about what matters to you."
     },
-    "how": "How the simulator works", "howText": [
+    "how": "How the simulator works",
+    "howText": [
       "This is an educational model we built for this project. It has not been economically validated and does not describe the real state budget.",
       "The first knots in a field bring the most; each one after that brings less.",
       "Some fields depend on others: digitalisation and research on education, energy and health on infrastructure, agriculture on the environment.",
       "Some investments carry a cost: roads and farming put pressure on nature, while digital services use energy and can leave people without the skills behind.",
       "What’s missing: time, demographics, corruption, outside events and differences between regions."
-    ], "weights": "Model weights",
-    "poster": "My Moldova in 2050", "posterTitle": "My Moldova\nin 2050", "posterLead": "Your carpet, ready to share. 1080 × 1350 px, sized for Instagram, Facebook and LinkedIn.",
-    "name": "Your name on the poster (optional)", "make": "Download the poster", "made": "Poster downloaded", "share": "Share", "copy": "Copy scenario link", "copied": "Link copied", "copyFail": "Couldn’t copy. The link is in the address bar.",
-    "empty": "Give a field a few knots to make a poster.", "posterNote": "An imagined scenario, not a forecast. MD.2050, DEN Studio.",
-    "carpetAlt": "Your scenario’s carpet: {{list}}.", "unspent": "{{n}} unspent"
+    ],
+    "weights": "Model weights",
+    "poster": "My Moldova in 2050",
+    "posterTitle": "My Moldova\nin 2050",
+    "posterLead": "Your carpet, ready to share. {{w}} × {{h}} px.",
+    "name": "Your name on the poster (optional)",
+    "make": "Download PNG",
+    "made": "Poster downloaded",
+    "share": "Share",
+    "copy": "Copy scenario link",
+    "copied": "Link copied",
+    "copyFail": "Couldn’t copy. The link is in the address bar.",
+    "empty": "Give a field a few knots to make a poster.",
+    "posterNote": "An imagined scenario, not a forecast. MD.2050, DEN Studio.",
+    "carpetAlt": "Your scenario’s carpet: {{list}}.",
+    "unspent": "{{n}} unspent",
+    "rel": "What depends on what",
+    "relHelp": "Solid line: relies on. Dashed line: puts pressure on. Thicker means stronger in your scenario.",
+    "needs": "{{a}} relies on {{b}}",
+    "presses": "{{a}} puts pressure on {{b}}",
+    "saves": "Your scenarios",
+    "saveName": "Scenario name",
+    "saveDefault": "Scenario {{n}}",
+    "load": "Open",
+    "del": "Delete",
+    "pickCmp": "Compare up to three scenarios",
+    "noSaves": "Nothing saved yet. Scenarios stay on this device only.",
+    "max": "You can keep 12 scenarios. Delete one to save another.",
+    "format": "Format",
+    "fmt": {
+      "post": "Post 4:5",
+      "story": "Story 9:16",
+      "wide": "LinkedIn 1.91:1"
+    },
+    "comp": "Composition",
+    "cmp": {
+      "carpet": "Carpet",
+      "medal": "Medallion",
+      "threads": "Threads"
+    },
+    "makeSvg": "Download SVG",
+    "delta": "{{d}} since your last change"
   },
   "manifest": {
     "title": "Moldova in 2050 doesn’t begin in 2050. It begins today.",
     "lines": [
-      ["Responsibility", "Nobody inherits a finished future. It comes to us in progress, the threads still on the loom."],
-      ["Education", "A child who learns to ask questions today will decide in 2050 what is worth keeping."],
-      ["Creativity", "Before it was a budget, a law or a building site, every good place was somebody’s drawing."],
-      ["Innovation", "New doesn’t have to come from far away. Sometimes it is a village well, repaired more cleverly."],
-      ["Sustainability", "The Nistru, the Codri forests and the black soil aren’t scenery. Everything else depends on them."],
-      ["Community", "Nobody weaves a large carpet alone."],
-      ["Identity", "We speak several languages and carry different memories. The pattern holds because the threads differ."],
-      ["Courage", "Imagining an alternative isn’t naive. It’s the first sketch."]
+      [
+        "Responsibility",
+        "Nobody inherits a finished future. It comes to us in progress, the threads still on the loom."
+      ],
+      [
+        "Education",
+        "A child who learns to ask questions today will decide in 2050 what is worth keeping."
+      ],
+      [
+        "Creativity",
+        "Before it was a budget, a law or a building site, every good place was somebody’s drawing."
+      ],
+      [
+        "Innovation",
+        "New doesn’t have to come from far away. Sometimes it is a village well, repaired more cleverly."
+      ],
+      [
+        "Sustainability",
+        "The Nistru, the Codri forests and the black soil aren’t scenery. Everything else depends on them."
+      ],
+      [
+        "Community",
+        "Nobody weaves a large carpet alone."
+      ],
+      [
+        "Identity",
+        "We speak several languages and carry different memories. The pattern holds because the threads differ."
+      ],
+      [
+        "Courage",
+        "Imagining an alternative isn’t naive. It’s the first sketch."
+      ]
     ],
-    "question": "What future would you build?", "cta": "Build your Moldova"
+    "question": "What future would you build?",
+    "cta": "Build your Moldova"
   },
   "sources": {
-    "title": "Sources and method", "lead": "Figures about the present come from official publications. Everything about 2050 is openly fiction, not a government project or a forecast.",
-    "org": "Institution", "doc": "Document", "period": "Period", "accessed": "Accessed",
-    "notes": ["National statistics exclude localities on the left bank of the Nistru and the municipality of Bender. The map shows the whole internationally recognised territory.", "The share of electricity generated against consumption is our own calculation from the bureau’s figures.", "In the knot chart, values are rounded to the nearest 5,000."]
+    "title": "Sources and method",
+    "lead": "Figures about the present come from official publications. Everything about 2050 is openly fiction, not a government project or a forecast.",
+    "org": "Institution",
+    "doc": "Document",
+    "period": "Period",
+    "accessed": "Accessed",
+    "notes": [
+      "National statistics exclude localities on the left bank of the Nistru and the municipality of Bender. The map shows the whole internationally recognised territory.",
+      "The share of electricity generated against consumption is our own calculation from the bureau’s figures.",
+      "The number of knots in each chart is calculated from the value shown. A population rounded to 5,000 people per knot can differ by up to 2,500."
+    ]
   },
-  "footer": { "by": "An independent creative initiative by DEN Studio.", "about": "MD.2050 is conceived and made by DEN Studio, a design studio in Moldova. It is a self-initiated project with no funding, partners or institutional backing.", "idea": "The identity grows out of the Moldovan woven carpet: an image built from small, repeated decisions. The map, charts, icons and poster all share the same knot.", "status": "Work in progress. The intro, Moldova today, the map, the simulator and the manifesto are ready.", "top": "Back to top" }
+  "footer": {
+    "by": "An independent creative initiative by DEN Studio.",
+    "about": "MD.2050 is conceived and made by DEN Studio, a design studio in Moldova. It is a self-initiated project with no funding, partners or institutional backing.",
+    "idea": "The identity grows out of the Moldovan woven carpet: an image built from small, repeated decisions. The map, charts, icons and poster all share the same knot.",
+    "status": "Version 2, in progress. The other characters’ stories and the public time capsule come next.",
+    "top": "Back to top"
+  },
+  "common": {
+    "gain": "What we gain",
+    "cost": "What it costs us",
+    "now": "Today",
+    "then": "2050 scenario",
+    "concept": "A 3D illustration we imagined, not a photograph.",
+    "loadFail": "This part didn’t load.",
+    "retry": "Try again",
+    "lost": "The 3D view stopped. Here is a still image until it restarts."
+  },
+  "cities": {
+    "title": "Seven towns, seven different futures.",
+    "lead": "We didn’t want one glass city copied seven times. Each scenario starts from what the place already has: a fortress, a spring, a bridge, the wind.",
+    "pop": "{{v}} thousand residents at the 2024 census",
+    "pick": "Choose a town",
+    "onMap": "See it on the map",
+    "place": "Pictured: {{p}}",
+    "places": {
+      "chisinau": "the City Gates",
+      "balti": "an industrial quarter, composite scene",
+      "orhei": "Old Orhei, near the town",
+      "cahul": "a sanatorium and thermal baths, composite scene",
+      "soroca": "Soroca fortress",
+      "ungheni": "the station and the bridge over the Prut",
+      "comrat": "the cathedral and the steppe, composite scene"
+    },
+    "ideas": {
+      "chisinau": [
+        "Planted terraces on the stepped blocks",
+        "A tram along the centre of the boulevard",
+        "Lifts and step-free entrances",
+        "Façades insulated, not demolished"
+      ],
+      "balti": [
+        "Factory heat warms the flats",
+        "Workshops open to the street",
+        "Green roofs on the halls",
+        "Planted balconies"
+      ],
+      "orhei": [
+        "The car park becomes a meadow",
+        "Electric bus from the entrance",
+        "A ridge path without concrete",
+        "A visitor centre set into the slope"
+      ],
+      "cahul": [
+        "A public thermal bath",
+        "Greenhouses heated by the spring",
+        "A rehabilitation hospital",
+        "Shade and benches along the way"
+      ],
+      "soroca": [
+        "A promenade that can flood safely",
+        "A stepped stage beside the walls",
+        "An electric river shuttle",
+        "No cars on the street in front"
+      ],
+      "ungheni": [
+        "A direct electric train",
+        "A platform roofed with solar panels",
+        "Step-free crossings",
+        "The station building, restored"
+      ],
+      "comrat": [
+        "A community wind farm",
+        "Sheep under solar panels",
+        "A school in several languages",
+        "A shaded square by the cathedral"
+      ]
+    }
+  },
+  "portal": {
+    "title": "Move time with your own hand.",
+    "lead": "Drag the year. Nothing changes overnight: a tree planted in 2029 is only starting to give shade in 2035.",
+    "year": "Year",
+    "place": "Place",
+    "play": "Play time",
+    "pause": "Pause time",
+    "spec": "A speculative scenario. Not an approved project and not a prediction.",
+    "changed": "How much of the scene has changed since 2026",
+    "alt": "{{p}} in {{y}}. {{c}}",
+    "tag": {
+      "building": "Buildings",
+      "transport": "Transport",
+      "green": "Greenery",
+      "energy": "Energy",
+      "space": "Public space",
+      "tech": "Technology"
+    },
+    "places": {
+      "boulevard": "Ștefan cel Mare Boulevard, Chișinău",
+      "village": "A Moldovan village",
+      "gates": "The City Gates, Chișinău",
+      "station": "Ungheni station"
+    },
+    "text": {
+      "boulevard": [
+        "Trolleybuses, parked cars, not much shade. The Triumphal Arch looks out over lanes of traffic.",
+        "The first new trees. Some parking goes, and the first complaints arrive.",
+        "The blocks behind get insulation and planted balconies. Traffic slowly thins out.",
+        "Asphalt gives way to paving and a tram. The hardest year: building works, dust, patience.",
+        "Water runs at the surface again. Children use it in ways the architects never planned.",
+        "The trees planted in 2028 are tall. You hear people, not engines."
+      ],
+      "village": [
+        "An empty house in the middle of the village. A dirt road, a well, a vineyard.",
+        "Somebody comes back and starts repairing the empty house.",
+        "The road is paved and an electric minibus keeps to a timetable. The well stays.",
+        "The weaving workshop opens in the shared barn. Power lines go underground.",
+        "Almost every roof makes electricity. The surplus pays for the street lights.",
+        "The village is no bigger. But in the evening there is a light in every house."
+      ],
+      "gates": [
+        "The way into the city is a highway. The stepped blocks look down on it.",
+        "A row of trees on each side. Almost as many cars as before.",
+        "A cycle track and the first planted terraces, on the lower steps.",
+        "The tram reaches the airport. Half the highway becomes grass.",
+        "The rooftop orchards bear their first fruit. Building managers learn to water trees.",
+        "The city’s gate finally looks like one."
+      ],
+      "station": [
+        "A diesel train, one platform, a lot of waiting.",
+        "The station building is restored. The trains are not, yet.",
+        "New masts announce electrification. The second platform is ready.",
+        "The first electric train. The platform has shade and makes power.",
+        "People leave their bikes, work across the Prut and come home in the evening.",
+        "The old bridge is still there. Only now somebody crosses it every hour."
+      ]
+    }
+  },
+  "mobility": {
+    "title": "A street has only so many metres. Share them out.",
+    "now": "In 2025, public transport carried {{p}} million passengers: {{t}} million by trolleybus and only {{r}} million by train. {{d}} people died in road crashes.",
+    "vision": "In our scenario, the way into Chișinău is no longer a highway. A tram passes every four minutes, and a ten-year-old can cross alone.",
+    "toolTitle": "Redraw the street",
+    "toolHelp": "Eight strips, 3 metres each. Press a strip to change its use.",
+    "mode": {
+      "car": "Cars",
+      "bus": "Bus lane",
+      "tram": "Tram",
+      "bike": "Cycling",
+      "walk": "Pavement",
+      "tree": "Trees"
+    },
+    "lane": "Strip {{n}}: {{m}}",
+    "cap": "{{a}}–{{b}} people an hour",
+    "capNote": "Theoretical peak capacity, added up across strips. A strip of trees carries nobody, but it makes the rest of the street bearable in summer.",
+    "presetNow": "Like a highway",
+    "presetThen": "Like our scenario",
+    "gain": "More people fit in the same width. Cleaner air, safer roads, journeys you can plan.",
+    "cost": "Years of building works. People who depend on a car, especially in the countryside, first need an alternative that actually turns up."
+  },
+  "compare": {
+    "title": "Same place. Same view. Different years.",
+    "lead": "Drag the line between 2026 and 2050. Both images are 3D illustrations we made: the first is based on the place as it is today, the second is imagined.",
+    "slider": "How much of 2050 is visible",
+    "left": "2026, based on reality",
+    "right": "2050, imagined",
+    "pick": "Choose a place",
+    "name": {
+      "gates": "The City Gates",
+      "boulevard": "Ștefan cel Mare Boulevard",
+      "orhei": "Old Orhei",
+      "soroca": "Soroca fortress",
+      "village": "A village",
+      "station": "A railway station",
+      "school": "A school",
+      "farm": "A farm"
+    },
+    "text": {
+      "gates": "Six lanes become two. The blocks’ steps become gardens.",
+      "boulevard": "The Arch and the Cathedral stay as they are. What changes is everything between them and people.",
+      "orhei": "The best project here is one you barely notice.",
+      "soroca": "The walls are the same. The road in front becomes a place to stay.",
+      "village": "The abandoned house in the middle has its lights on again.",
+      "station": "The old building, a new train, shade on the platform.",
+      "school": "The asphalt yard becomes a garden, and the fence is gone.",
+      "farm": "A field with one crop becomes a field with several backup plans."
+    }
+  },
+  "energy": {
+    "title": "The sun sets at five. Dinner is cooked at seven.",
+    "now": "In 2025, primary production covered {{p}}% of electricity use. On average, the country draws {{m}} MW at any given moment.",
+    "vision": "In Comrat the evening wind keeps the lights on, and the cooperative that owns the turbines repairs the school from what it earns.",
+    "toolTitle": "Try to cover a whole day",
+    "solar": "Installed solar",
+    "wind": "Installed wind",
+    "store": "Storage",
+    "flex": "Use shifted to midday",
+    "cloud": "Cloudy day",
+    "calm": "No wind",
+    "covered": "{{p}}% of the day’s demand covered locally",
+    "gap": "The hardest hour is {{h}}: {{m}} MW short.",
+    "ok": "The day is covered. Now try it with no wind.",
+    "waste": "Unused surplus: {{m}} MWh.",
+    "need": "Demand",
+    "made": "Generated and stored",
+    "chart": "Demand and coverage by hour, in MW",
+    "note": "Average demand comes from official statistics. The shape of the day, the yields and the capacities are teaching assumptions.",
+    "gain": "Bills that depend less on crises abroad, and income that stays in the community.",
+    "cost": "The landscape changes. Grids and batteries cost money, and the metals in them come from somewhere."
+  },
+  "edu": {
+    "title": "Out of 100 students, {{n}} reach the baseline in maths.",
+    "now": "That is PISA 2025 for 15-year-olds, against an OECD average of {{o}}. In reading {{r}} make it, in science {{s}}. Results are about the same as in 2022.",
+    "waffle": "{{n}} of 100 students reach at least Level 2 in maths",
+    "math": "Maths",
+    "read": "Reading",
+    "sci": "Science",
+    "md": "Moldova",
+    "oecd": "OECD average",
+    "vision": "The school in our scenario doesn’t have screens everywhere. It has teachers with time, a yard to learn in, and doors open to the village after hours.",
+    "toolTitle": "Weave a school week",
+    "toolHelp": "The week has room for five threads. Choose them, then look at what you left out.",
+    "left": "You left out: {{l}}.",
+    "full": "The week is full. Take one thread out to add another.",
+    "count": "{{n}} of 5 threads",
+    "threads": [
+      "Maths with real problems",
+      "Slow reading",
+      "Lab and garden",
+      "Craft and repair",
+      "A neighbour’s language",
+      "Music and dance",
+      "Debate",
+      "Programming",
+      "Free, unplanned time",
+      "Health and feelings"
+    ],
+    "gain": "Children who know how to ask questions, and a village with a shared place again.",
+    "cost": "Teachers must be paid accordingly. Results show after ten years, not one term in office."
+  },
+  "agri": {
+    "title": "A good year, a bad year. The same field.",
+    "now": "The cereal harvest fell {{d}}% between 2023 and 2024, from {{a}} to {{b}} thousand tonnes. In 2025 it rose to {{c}}. {{e}}% of employed people aged 20 to 64 work in farming.",
+    "vision": "More than one thing grows in our scenario’s field. Trees hold the shade, legumes feed the soil, and sheep graze under the panels.",
+    "toolTitle": "Plant it, then bring on the drought",
+    "toolHelp": "Choose what to plant, then press the plots. Trees and water help their neighbours but take up space.",
+    "crop": {
+      "grain": "Cereals",
+      "legume": "Legumes",
+      "tree": "Trees",
+      "water": "Water"
+    },
+    "plot": "Plot {{r}}.{{c}}: {{k}}",
+    "good": "Wet year",
+    "dry": "Dry year",
+    "weather": "Weather",
+    "keep": "In a drought you keep {{p}}% of the harvest.",
+    "mono": "Cereals only",
+    "mix": "Mixed field",
+    "note": "A teaching game. The points are simple assumptions, not agronomic yields.",
+    "gain": "A bad year is no longer a lost year. The soil stays where it is.",
+    "cost": "You harvest less in good years. Trees pay off late, and a tenant with a three-year lease won’t plant them."
+  },
+  "economy": {
+    "title": "Follow 100 lei.",
+    "now": "IT service exports to the European Union reached {{i}} million euros in 2025, up from {{j}} in 2024. The average gross wage was {{w}} lei; in information and communications, {{t}}.",
+    "vision": "In Bălți, a factory sells an object and promises to repair it for twenty years. The idea, the design and the repairs stay here, not just the assembly.",
+    "toolTitle": "How many stay here?",
+    "toolHelp": "A customer pays 100 lei for an object. Press each stage to decide where it happens.",
+    "here": "here",
+    "away": "elsewhere",
+    "stay": "{{n}} lei stay in the country",
+    "steps": [
+      "Raw material",
+      "Assembly",
+      "Design",
+      "Brand and packaging",
+      "Transport",
+      "Sales",
+      "Repair"
+    ],
+    "note": "The way the 100 lei are split is hypothetical and varies widely between products.",
+    "gain": "Jobs worth coming back for, and things that don’t end up as rubbish within a year.",
+    "cost": "Products cost more at first. Some trades disappear before others arrive."
+  },
+  "health": {
+    "title": "How far away is a doctor?",
+    "now": "In 2025 there were {{d}} doctors and {{n}} nurses and other mid-level medical staff per 10,000 people. Women live {{f}} years on average, men {{m}}.",
+    "vision": "In Cahul, recovery after an accident begins in the warm water beneath the town. You can see a doctor from home, but somebody also comes to the door.",
+    "toolTitle": "Place five health centres on the map",
+    "toolHelp": "Press the map or choose a town. The bright area is within 25 km in a straight line.",
+    "cover": "{{p}}% of the territory within 25 km",
+    "left": "{{n}} centres left",
+    "clear": "Start over",
+    "best": "Show a very good layout",
+    "note": "Calculated on the map’s real geography. Straight-line distance, by area, not by population or road.",
+    "map": "Map of Moldova with {{n}} centres placed",
+    "gain": "An hour’s journey becomes a walk. Illness is caught earlier.",
+    "cost": "Data about your body passes through more hands. Who sees it, and who can say no?",
+    "doctors": "Doctors",
+    "nurses": "Mid-level medical staff"
+  },
+  "culture": {
+    "title": "A pattern stays alive only if somebody changes it.",
+    "now": "Wall-carpet craftsmanship in Romania and the Republic of Moldova has been on UNESCO’s intangible heritage list since 2016. Moldova’s museums had {{m}} thousand visitors in 2025, up from {{n}} thousand in 2022.",
+    "vision": "Every village in our scenario has a loom in use. New patterns appear beside the grandmothers’: a tram, a turbine, the name of someone who left.",
+    "toolTitle": "Weave your own pattern",
+    "toolHelp": "Draw a quarter. The loom mirrors it, as in a traditional carpet.",
+    "color": "Thread colour",
+    "colors": [
+      "Forest",
+      "Lime",
+      "Ivory",
+      "Sky",
+      "Carbon"
+    ],
+    "knot": "Row {{r}}, knot {{c}}: {{k}}",
+    "clear": "Clear",
+    "surprise": "Another pattern",
+    "save": "Download the pattern",
+    "alt": "A carpet made of your repeated pattern",
+    "gain": "A language you recognise wherever you are, including abroad.",
+    "cost": "When everything becomes a souvenir, the pattern empties out. Makers need to be paid, not just photographed.",
+    "visits": "Museum visitors, thousands"
+  },
+  "day": {
+    "title": "Ana is ten years old today.",
+    "lead": "In 2050 she will be 34 and teaching at a school near Soroca. Ana is fictional. Ten-year-olds are not.",
+    "start": "Start the day",
+    "next": "Continue",
+    "prev": "Back",
+    "again": "Start the day again",
+    "who": "Character",
+    "teacher": "Ana, teacher",
+    "soon": "The student, designer, entrepreneur, farmer and doctor have a place in the structure, but their stories aren’t written yet.",
+    "choose": "What does Ana do?",
+    "hours": "Hours of the day",
+    "steps": [
+      {
+        "h": "07:00",
+        "scene": "village",
+        "t": "The grandparents’ house",
+        "p": "The house stood empty for eleven years. Ana repaired it with her parents, the roof first, then the floor. In the morning the clay walls still hold the cool of the night.",
+        "d": "“Mum, did you take your pill?”\n“I did. The house asked me too. And the watch. Now you.”"
+      },
+      {
+        "h": "08:00",
+        "scene": "soroca",
+        "t": "On the Nistru",
+        "p": "The minibus takes nine minutes. The river shuttle takes twenty-five, but students from the other bank ride it too.",
+        "d": "“Miss Ana! Are you coming with us today?”",
+        "c": [
+          {
+            "a": "She takes the shuttle",
+            "r": "She is five minutes late, with a story she’d never have heard otherwise: Mihai’s grandfather wove the carpet in the staff room.",
+            "s": "She went slowly and learned something."
+          },
+          {
+            "a": "She takes the minibus",
+            "r": "She gets there first, with time to water the seedlings and drink a coffee in peace. The students from the other bank wave through the window.",
+            "s": "She arrived early and had a moment to herself."
+          }
+        ]
+      },
+      {
+        "h": "09:00",
+        "scene": "school",
+        "t": "The history lesson",
+        "p": "Today’s topic: “What the village looked like in 2026”. The school’s assistant offers to record the discussion, to help those who fall behind.",
+        "d": "“And what happens to the recording afterwards?” asks Daria.",
+        "c": [
+          {
+            "a": "She allows the recording",
+            "r": "Two absent students catch up in the evening. But today people speak more carefully than usual.",
+            "s": "She helped two absent students; the class spoke less freely."
+          },
+          {
+            "a": "She leaves it unrecorded",
+            "r": "Ion tells them why his family left in 2027. He wouldn’t have told a machine. Ana will explain the lesson to Ileana by phone.",
+            "s": "She kept a story between people."
+          }
+        ]
+      },
+      {
+        "h": "12:00",
+        "scene": "farm",
+        "t": "Lunch in the field",
+        "p": "The class eats at Vasile’s farm, between rows of trees. It’s the third dry year in a row. The wheat is thin, but the walnuts and chickpeas have held.",
+        "d": "“My father said I was mad, planting walnuts for other people.”\n“And?”\n“And now the other people are eating here.”"
+      },
+      {
+        "h": "15:00",
+        "scene": "cahul",
+        "t": "Mum, from a distance",
+        "p": "Ana’s mother is in rehabilitation in Cahul, 300 kilometres away. The clinic asks for access to her watch data, day and night, so it can react fast.",
+        "d": "“You decide,” says her mother. “I don’t sleep anyway.”",
+        "c": [
+          {
+            "a": "She asks for limited access",
+            "r": "Heart rate only, only until discharge. The form exists, but it takes Ana forty minutes to find it.",
+            "s": "She set a limit, and it took effort."
+          },
+          {
+            "a": "She accepts everything",
+            "r": "The clinic calls an hour later: an unusual pulse, nothing serious. Ana is relieved, and wonders who else can see the graph.",
+            "s": "She chose peace of mind and gave something in return."
+          }
+        ]
+      },
+      {
+        "h": "18:00",
+        "scene": "soroca",
+        "t": "By the fortress",
+        "p": "On the steps beside the walls, people are mending a carpet from 1931. A corner is missing. You hear Romanian, Ukrainian, Russian, Romani.",
+        "d": "“Do we put back what was there, or what we are?”",
+        "c": [
+          {
+            "a": "She restores the old pattern",
+            "r": "The knots match so well that nobody will know where the gap was. Only they will.",
+            "s": "She kept a pattern whole."
+          },
+          {
+            "a": "She weaves something new",
+            "r": "A shuttle, a walnut tree and seven initials appear in the corner. In a hundred years somebody will try to date them.",
+            "s": "She left a new mark in an old one."
+          }
+        ]
+      },
+      {
+        "h": "22:00",
+        "scene": "village",
+        "t": "Lights",
+        "p": "From the doorway, Ana counts the lit windows. When she was ten there were four. Now she loses count and starts again, twice.",
+        "d": "The future didn’t arrive. People here made it, badly in places."
+      }
+    ],
+    "recap": "Ana’s day, as you chose it"
+  },
+  "capsule": {
+    "title": "What would you like to find in Moldova in 2050?",
+    "lead": "Every answer becomes a knot. The fabric stays empty until we fill it.",
+    "local": "Local mode: messages stay on this device only. They aren’t sent, and nobody else can see them.",
+    "remote": "Messages appear in the fabric after a moderator has read them.",
+    "msg": "Your message",
+    "chars": "{{n}} of {{m}} characters",
+    "cat": "What it’s about",
+    "cats": {
+      "place": "Places",
+      "people": "People",
+      "nature": "Nature",
+      "work": "Work",
+      "memory": "Memories",
+      "other": "Something else"
+    },
+    "name": "First name (optional)",
+    "anon": "Anonymous",
+    "privacy": "Please don’t include phone numbers, addresses or other personal details.",
+    "send": "Weave the message",
+    "okLocal": "Your knot is in the fabric, on this device.",
+    "okRemote": "Your message has been sent for moderation.",
+    "err": {
+      "short": "Write at least 10 characters.",
+      "long": "The message is too long.",
+      "link": "Messages can’t contain links.",
+      "personal": "That looks like a phone number or an email. Remove it to continue.",
+      "spam": "The message looks repetitive. Rewrite it in your own words.",
+      "rate": "You’ve already sent a few messages. Try again in an hour.",
+      "net": "The message wasn’t sent. Check your connection and try again."
+    },
+    "empty": "No knots yet. Yours would be the first.",
+    "fabric": "The message fabric: {{n}} knots",
+    "knot": "Message about {{c}}, from {{w}}",
+    "del": "Remove the knot",
+    "card": "Download the card",
+    "share": "Share the card",
+    "preview": "Preview",
+    "placeholder": "A bench in the shade, by the Nistru.",
+    "themes": "Themes so far"
+  }
 }

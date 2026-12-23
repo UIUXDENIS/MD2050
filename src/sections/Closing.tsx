@@ -2,7 +2,7 @@ import { useLang } from '../app/i18n'
 import { Mark, Wordmark } from '../components/Logo'
 import { SOURCES } from '../data/indicators'
 
-export function Manifest() {
+export default function Manifest() {
   const { t } = useLang(), lines = t('manifest.lines', { returnObjects: true }) as [string, string][]
   return (
     <section id="manifest" className="manifest" aria-labelledby="man-t">

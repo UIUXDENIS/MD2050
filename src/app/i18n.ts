@@ -22,6 +22,7 @@ export async function initI18n() {
 }
 /** Schimbă limba fără reîncărcare și păstrează poziția; adresa devine /, /en/ sau /ru/. */
 export async function setLang(lang: Lang) {
+  const { wakeAll } = await import('./defer'); await wakeAll()
   await ensure(lang); await i18n.changeLanguage(lang)
   document.documentElement.lang = lang; document.title = i18n.t('meta.title')
   if (location.protocol.startsWith('http')) {

@@ -1,83 +1,72 @@
 import gsap from 'gsap'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLang } from '../app/i18n'
-import { wordmarkFor } from '../brand/logo'
+import { digitsFor } from '../brand/logo'
+import { Shot } from '../components/Shot'
 import type { WovenMap } from '../features/map/WovenMap'
 import { useReduced } from '../utils/hooks'
 
-type Phase = 'intro' | 'done'
-const seenIntro = () => { try { return sessionStorage.getItem('md2050:intro') === '1' } catch { return false } }
+const seen = () => { try { return sessionStorage.getItem('md2050:intro') === '1' } catch { return false } }
+type TL = gsap.core.Timeline & { settle?: () => void }
 
+/** Mesajul și butonul sunt vizibile de la primul cadru. Anul stă pe cer, în spatele țării, iar relieful crește în fața lui. */
 export function Hero() {
   const { t } = useLang(), reduced = useReduced()
-  const canvas = useRef<HTMLCanvasElement>(null), root = useRef<HTMLElement>(null), map = useRef<WovenMap | null>(null), tl = useRef<gsap.core.Timeline | null>(null)
-  const [phase, setPhase] = useState<Phase>(() => (reduced || seenIntro() || location.hash.length > 1 || scrollY > 200 ? 'done' : 'intro'))
-  const [year, setYear] = useState(2026), [webgl, setWebgl] = useState(true), [run, setRun] = useState(0)
-  const mark = useMemo(() => wordmarkFor(year), [year])
-  const finish = () => { try { sessionStorage.setItem('md2050:intro', '1') } catch { /* fără stocare */ } setPhase('done') }
+  const canvas = useRef<HTMLCanvasElement>(null), sky = useRef<HTMLDivElement>(null), map = useRef<WovenMap | null>(null), tl = useRef<TL | null>(null)
+  const [state, setState] = useState<'still' | 'play' | 'done'>('still'), [year, setYear] = useState(2050), [run, setRun] = useState(0), [lost, setLost] = useState(false)
+  const dg = useMemo(() => digitsFor(year), [year])
+  const finish = () => { try { sessionStorage.setItem('md2050:intro', '1') } catch { /* fără stocare */ } setState('done'); setYear(2050) }
 
   useEffect(() => {
     let dead = false, off = () => {}
+    const intro = run > 0 || !(reduced || seen() || location.hash.length > 1 || scrollY > 200)
+    if (intro) setYear(2026)
     void import('../features/map/WovenMap').then(({ WovenMap, hasWebGL }) => {
       if (dead || !canvas.current) return
-      if (!hasWebGL()) { setWebgl(false); setPhase('done'); return }
-      const m = (map.current = new WovenMap(canvas.current, { theme: 'daylight', interactive: false, reduced, background: '#A8C9DC' }))
+      if (!hasWebGL()) { setYear(2050); return }
+      const m = (map.current = new WovenMap(canvas.current, { theme: 'daylight', interactive: false, reduced, background: '#A8C9DC', transparent: true, hero: true, onLost: setLost }))
       const wide = () => m.camera.aspect > 1
-      const compose = () => { m.shift.x = wide() ? 0.2 : 0; m.shift.y = wide() ? 0.02 : -0.2; m.applyShift() }
+      const compose = () => { m.shift.x = wide() ? 0.19 : 0; m.shift.y = wide() ? 0.1 : -0.06; m.applyShift() }
       compose()
-      const V = m.target.clone(), end = m.anchor('chisinau').clone(); end.y += 0.9
-      const near = () => ({ x: end.x, y: end.y, z: end.z, d: wide() ? 12.5 : 17, p: 1.12, a: -0.5 })
-      const far = () => ({ x: V.x, y: 0, z: V.z, d: wide() ? 74 : m.overviewDist * 1.35, p: 0.2, a: 0 })
+      const V = m.target.clone(), end = m.anchor('chisinau').clone(); end.y += 1
+      const near = () => ({ x: end.x, y: end.y, z: end.z, d: wide() ? 11.5 : 17, p: 1.28, a: 0.42 }), far = () => ({ x: V.x, y: 0, z: V.z, d: wide() ? 72 : m.overviewDist * 1.2, p: 0.3, a: 0 })
       const pose = { ...far() }, w = V.clone(), apply = () => m.place(w.set(pose.x, pose.y, pose.z), pose.d, pose.p, pose.a)
       const settle = () => { m.u('uAssemble').value = 1; m.u('uRise').value = 1; m.growCity('chisinau', true, 0); Object.assign(pose, near()); apply() }
       let ready = false
-      if (phase === 'done') { settle(); ready = true } else {
-        m.u('uAssemble').value = 0; m.u('uRise').value = 0; apply()
+      if (!intro) { settle(); ready = true; setState('done') } else {
+        setState('play'); m.u('uAssemble').value = 0; m.u('uRise').value = 0; apply()
         const n = { y: 2026 }, inv = () => m.invalidate()
-        tl.current = gsap.timeline({ onComplete: () => { ready = true; finish() } })
-          .to(m.u('uAssemble'), { value: 1, duration: 4.6, ease: 'power1.inOut', onUpdate: inv }, 0.5)
-          .to(n, { y: 2050, duration: 4.4, ease: 'power2.inOut', onUpdate: () => setYear(Math.round(n.y)) }, 0.9)
-          .to(pose, { p: 0.75, a: -0.25, d: () => far().d * 0.86, duration: 2.6, ease: 'power2.inOut', onUpdate: apply }, 3.6)
-          .to(m.u('uRise'), { value: 1, duration: 2.2, ease: 'power2.out', onUpdate: inv }, 4.3)
-          .to(pose, { ...near(), duration: 3, ease: 'power3.inOut', onUpdate: apply }, 5.9)
-          .add(() => { m.growCity('chisinau', true, 1.8) }, 7.4)
-          .add(finish, 8.1)
-        ;(tl.current as gsap.core.Timeline & { settle?: () => void }).settle = () => { settle(); ready = true }
+        const x: TL = (tl.current = gsap.timeline({ onComplete: () => { ready = true; finish() } }))
+        x.to(m.u('uAssemble'), { value: 1, duration: 3.6, ease: 'power1.inOut', onUpdate: inv }, 0.2)
+          .to(n, { y: 2050, duration: 5.4, ease: 'power1.inOut', onUpdate: () => setYear(Math.round(n.y)) }, 0.5)
+          .to(m.u('uRise'), { value: 1, duration: 2, ease: 'power2.out', onUpdate: inv }, 3.1)
+          .to(pose, { ...near(), duration: 3.8, ease: 'power2.inOut', onUpdate: apply }, 2.7)
+          .add(() => { m.growCity('chisinau', true, 2) }, 4.7).to({}, { duration: 0.8 })
+        x.settle = () => { settle(); ready = true }
       }
-      // La derulare, camera se retrage de la oraș la întreaga țară.
       let f = 0
       const onScroll = () => { cancelAnimationFrame(f); f = requestAnimationFrame(() => {
         if (!ready || reduced || scrollY > innerHeight * 1.1) return
-        const k = gsap.parseEase('power1.inOut')(Math.min(1, scrollY / innerHeight)), a = near(), b = { ...far(), p: 0.6, a: -0.2 }
+        const p = Math.min(1, scrollY / innerHeight), k = gsap.parseEase('power1.inOut')(p), a = near(), b = { ...far(), d: 46, p: 0.95, a: 0.1 }
         for (const key of ['x', 'y', 'z', 'd', 'p', 'a'] as const) pose[key] = a[key] + (b[key] - a[key]) * k
-        apply()
+        sky.current?.style.setProperty('--s', String(p)); apply()
       }) }
       const onSize = () => { compose(); if (ready) { Object.assign(pose, near()); apply() } }
       addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onSize); onScroll()
       off = () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onSize) }
-    })
+    }).catch(() => setYear(2050))
     return () => { dead = true; off(); tl.current?.kill(); map.current?.dispose(); map.current = null }
-    // Faza se citește doar la montare; `run` repornește introducerea.
-  }, [run, reduced]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [run, reduced])
 
-  const skip = () => { const x = tl.current as (gsap.core.Timeline & { settle?: () => void }) | null; x?.kill(); x?.settle?.(); finish() }
-  const replay = () => { setYear(2026); setPhase('intro'); setRun((r) => r + 1) }
+  const skip = () => { tl.current?.kill(); tl.current?.settle?.(); finish() }
+  const live = state !== 'still' && !lost
   return (
-    <section ref={root} id="top" className={`hero ${phase}${webgl ? '' : ' flat'}`} aria-labelledby="hero-t">
+    <section id="top" className={`hero ${state}${live ? ' live' : ''}`} aria-labelledby="hero-t">
+      <div ref={sky} className="sky" aria-hidden="true"><svg viewBox={`0 0 ${dg.w} 9`} shapeRendering="crispEdges"><path d={dg.d} /></svg></div>
+      {!live && <Shot id="gates-2050" alt="" className="hstill" eager />}
       <canvas key={run} ref={canvas} role="img" aria-label={t('hero.mapAlt')} />
-      <div className="hero-copy">
-        <div className="hero-t">
-          <h1 id="hero-t">{t('hero.title')}</h1>
-      {phase === 'intro' && (
-        <div className="count"><svg viewBox={`0 0 ${mark.w} 9`} aria-hidden="true" shapeRendering="crispEdges" fill="currentColor"><path d={mark.d} /><path d={mark.dot} transform={`translate(${mark.dotX} ${mark.dotY})`} fill="var(--forest)" /></svg></div>
-      )}
-        </div>
-        <p>{t('hero.sub')}</p>
-        <a className="btn lime" href="#today">{t('hero.cta')}</a>
-      </div>
-      <div className="hero-foot">
-        {phase === 'intro' ? <button className="link" onClick={skip}>{t('hero.skip')}</button> : <>{webgl && <span>{t('hero.concept')}</span>}{webgl && !reduced && <button className="link" onClick={replay}>{t('hero.replay')}</button>}</>}
-      </div>
+      <div className="hero-copy"><h1 id="hero-t">{t('hero.title')}</h1><p>{t('hero.sub')}</p><a className="btn dark" href="#today">{t('hero.cta')}</a></div>
+      <div className="hero-foot"><span>{t('hero.concept')}</span>{state === 'play' && <button className="link" onClick={skip}>{t('hero.skip')}</button>}{state === 'done' && !reduced && <button className="link" onClick={() => { scrollTo({ top: 0 }); setRun(run + 1) }}>{t('hero.replay')}</button>}</div>
     </section>
   )
 }

@@ -37,3 +37,6 @@ export const mark = rowsToPath([
   '......#......', '.....###.....', '....#####....', '...#######...', '..#.#####.#..', '.##..###..##.', '###.#.#.#.###',
   '.##.##.##.##.', '..#.#####.#..', '...#######...', '....#####....', '.....###.....', '......#......',
 ])
+
+/** Doar cifrele anului, pentru cerul din deschidere. */
+export function digitsFor(year: number) { const rows = Array.from({ length: 9 }, (_, y) => [...String(year)].map((c) => G[c][y]).join('.')); return { d: rowsToPath(rows), w: rows[0].length } }

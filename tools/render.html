@@ -1,0 +1,8 @@
+<!doctype html><canvas id="c"></canvas><script type="module">
+import { Diorama } from '/src/features/scenes/Diorama.ts'
+import { SCENES } from '/src/features/scenes/scenes.ts'
+import { SHOTS } from '/src/features/scenes/views.ts'
+const d = new Diorama(document.getElementById('c'), { reduced: true, still: true })
+window.shots = Object.keys(SHOTS)
+window.shoot = (id, n = 40, k = 1) => { const s = SHOTS[id], def = SCENES[s.scene]; d.setYear(s.year); d.load(def.build(), { ...def.view, ...s.view }); d.still(Math.round((s.w ?? 1600) * k), Math.round((s.h ?? 1000) * k), s.hour, n); return document.getElementById('c').toDataURL('image/png') }
+</script>

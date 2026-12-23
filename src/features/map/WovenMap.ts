@@ -1,17 +1,20 @@
 import {
-  BoxGeometry, Color, DynamicDrawUsage, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, PerspectiveCamera, Scene, ShaderMaterial, Vector2, Vector3, WebGLRenderer,
+  BoxGeometry, Color, DirectionalLight, DynamicDrawUsage, Group, HemisphereLight, PCFSoftShadowMap, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, PerspectiveCamera, Scene, ShaderMaterial, Vector2, Vector3, WebGLRenderer,
 } from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import gsap from 'gsap'
 import { CITIES, type CityId } from '../../data/cities'
 import { LAYERS, type LayerId } from '../../data/layers'
 import { CELL, CELLS, CENTER, groundAt, heightOf, project, weaveTone, geo } from './geo'
+import { BoxField } from '../scenes/Diorama'
+import type { Knot } from '../scenes/kit'
+import { skyline } from '../scenes/scenes'
 import { LANDMARKS, LANDMARK_SCALE } from './landmarks'
 
 const VERT = /* glsl */ `
-attribute vec3 iPos; attribute vec3 iSize; attribute vec3 iColor; attribute vec4 iMeta;
+attribute vec3 iPos; attribute vec3 iSize; attribute vec3 iColor; attribute vec4 iMeta; attribute float iShade;
 uniform float uAssemble, uRise, uGrow, uTime, uTerrain, uPulse;
-varying vec3 vColor; varying vec3 vN; varying vec2 vUv; varying float vY; varying vec2 vXZ;
+varying vec3 vColor; varying vec3 vN; varying vec2 vUv; varying float vY; varying vec2 vXZ; varying float vShade; varying float vDist;
 float hash(float n){ return fract(sin(n)*43758.5453); }
 void main(){
   vec3 size = iSize; vec3 base = iPos;
@@ -40,13 +43,14 @@ void main(){
   p.xz = mat2(c, s2, -s2, c) * p.xz;
   vec3 n = normal; n.xz = mat2(c, s2, -s2, c) * n.xz;
   vec3 w = base + p;
-  vColor = iColor; vN = n; vUv = uv; vY = position.y + .5; vXZ = base.xz;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(w, 1.);
+  vColor = iColor; vN = n; vUv = uv; vY = position.y + .5; vXZ = base.xz; vShade = mix(1., iShade, uTerrain * smoothstep(.2, 1., uRise));
+  vec4 mv = modelViewMatrix * vec4(w, 1.); vDist = -mv.z;
+  gl_Position = projectionMatrix * mv;
 }`
 const FRAG = /* glsl */ `
 precision highp float;
-uniform float uTerrain; uniform vec3 uFocus; uniform vec3 uFocusColor;
-varying vec3 vColor; varying vec3 vN; varying vec2 vUv; varying float vY; varying vec2 vXZ;
+uniform float uTerrain; uniform vec3 uFocus; uniform vec3 uFocusColor; uniform vec3 uFog; uniform vec2 uFogR;
+varying vec3 vColor; varying vec3 vN; varying vec2 vUv; varying float vY; varying vec2 vXZ; varying float vShade; varying float vDist;
 void main(){
   float top = step(.5, vN.y);
   float light = mix(.62 + .2 * abs(vN.z) + .1 * max(vN.x, 0.), 1., top);
@@ -59,7 +63,11 @@ void main(){
     col *= mix(1., .9 + .1 * smoothstep(.12, .3, knot), top * (1. - smoothstep(.06, .2, w)));
     light *= mix(.7 + .3 * vY, 1., top);
   }
-  gl_FragColor = vec4(col * light, 1.);
+  // soare cald pe fețele luminate, umbră rece pe rest
+  vec3 tint = mix(vec3(.60, .70, .82), vec3(1.05, 1.02, .95), vShade);
+  col = col * light * tint;
+  col = mix(col, uFog, smoothstep(uFogR.x, uFogR.y, vDist));
+  gl_FragColor = vec4(col, 1.);
   #include <colorspace_fragment>
 }`
 
@@ -69,9 +77,9 @@ const TONES: Record<Theme, { low: string; high: string; motif: string; heart: st
   carbon: { low: '#26493A', high: '#5C9672', motif: '#A3C99A', heart: '#7DB08A', edge: '#F3F3E9', water: '#A8C9DC' },
 }
 
-interface Inst { pos: [number, number, number]; size: [number, number, number]; color: string | Color; meta: [number, number, number, number] }
+interface Inst { pos: [number, number, number]; size: [number, number, number]; color: string | Color; meta: [number, number, number, number]; shade?: number }
 export interface ScreenPoint { id: CityId; x: number; y: number; visible: boolean }
-export interface Options { theme: Theme; interactive: boolean; reduced: boolean; background: string; onFrame?: (p: ScreenPoint[]) => void }
+export interface Options { theme: Theme; interactive: boolean; reduced: boolean; background: string; transparent?: boolean; hero?: boolean; onLost?: (lost: boolean) => void; onFrame?: (p: ScreenPoint[]) => void }
 
 export class WovenMap {
   readonly scene = new Scene()
@@ -82,7 +90,8 @@ export class WovenMap {
   /** Deplasarea subiectului în cadru, ca fracție din lățime/înălțime (compoziții asimetrice). */
   readonly shift = { x: 0, y: 0 }
   private terrain: Mesh
-  private cities = new Map<CityId, Mesh>()
+  private cities = new Map<CityId, { f: BoxField; g: Group; k: { v: number } }>()
+  
   private layers = new Map<LayerId, Mesh>()
   private raf = 0
   private visible = false
@@ -96,12 +105,16 @@ export class WovenMap {
   private anchors: { id: CityId; v: Vector3 }[] = []
 
   constructor(private canvas: HTMLCanvasElement, private opt: Options) {
-    this.renderer = new WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' })
+    this.renderer = new WebGLRenderer({ canvas, antialias: true, alpha: !!opt.transparent, powerPreference: 'high-performance' })
     this.dpr = Math.min(window.devicePixelRatio || 1, 1.75)
-    this.renderer.setClearColor(new Color(opt.background))
+    this.renderer.setClearColor(new Color(opt.background), opt.transparent ? 0 : 1)
+    this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = PCFSoftShadowMap
+    const sun = new DirectionalLight('#fff0d6', 2.6); this.scene.add(sun, sun.target, new HemisphereLight('#dcecf4', '#7d8a68', 1.5)); sun.position.set(-0.62, 0.62, 0.5).multiplyScalar(60)
+    if (opt.hero) { const c = project(CITIES[0].at); sun.position.x += c[0]; sun.position.z += c[1]; sun.target.position.set(c[0], 1, c[1]); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 20, far: 100 }); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.01 }
+    canvas.addEventListener('webglcontextlost', this.lost); canvas.addEventListener('webglcontextrestored', this.back)
     this.terrain = this.buildTerrain()
     this.scene.add(this.terrain)
-    for (const c of CITIES) { const m = this.buildCity(c.id); this.cities.set(c.id, m); this.scene.add(m) }
+    for (const c of CITIES) if (!opt.hero || c.id === 'chisinau') this.buildCity(c.id); else this.anchorOf(c.id, 0.62)
     if (opt.interactive) for (const id of Object.keys(LAYERS) as LayerId[]) { const m = this.buildLayer(id); this.layers.set(id, m); this.scene.add(m) }
     if (opt.interactive) {
       const k = (this.controls = new OrbitControls(this.camera, canvas))
@@ -121,47 +134,51 @@ export class WovenMap {
     this.resize()
   }
 
+  private lost = (e: Event) => { e.preventDefault(); cancelAnimationFrame(this.raf); this.raf = 0; this.opt.onLost?.(true) }
+  private back = () => { this.opt.onLost?.(false); this.invalidate() }
   private onVis = () => { if (!document.hidden && this.visible) this.start() }
   private onWheel = (e: WheelEvent) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); this.zoom(e.deltaY > 0 ? 1.08 : 0.92, 0) }
 
   private material(terrain: boolean, pulse = false) {
     return new ShaderMaterial({
       vertexShader: VERT, fragmentShader: FRAG,
-      uniforms: { uAssemble: { value: 1 }, uRise: { value: 1 }, uGrow: { value: 0 }, uTime: { value: 0 }, uTerrain: { value: terrain ? 1 : 0 }, uPulse: { value: pulse ? 1 : 0 }, uFocus: { value: new Vector3() }, uFocusColor: { value: new Color('#F3F3E9') } },
+      uniforms: { uAssemble: { value: 1 }, uRise: { value: 1 }, uGrow: { value: 0 }, uTime: { value: 0 }, uTerrain: { value: terrain ? 1 : 0 }, uPulse: { value: pulse ? 1 : 0 }, uFocus: { value: new Vector3() }, uFocusColor: { value: new Color('#F3F3E9') }, uFog: { value: new Color(this.opt.background) }, uFogR: { value: this.opt.hero ? new Vector2(14, 46) : new Vector2(110, 200) } },
     })
   }
   private mesh(list: Inst[], mat: ShaderMaterial) {
     const box = new BoxGeometry(1, 1, 1), g = new InstancedBufferGeometry()
     g.index = box.index; g.setAttribute('position', box.getAttribute('position')); g.setAttribute('normal', box.getAttribute('normal')); g.setAttribute('uv', box.getAttribute('uv'))
-    const n = list.length, P = new Float32Array(n * 3), S = new Float32Array(n * 3), C = new Float32Array(n * 3), M = new Float32Array(n * 4), col = new Color()
-    list.forEach((o, i) => { P.set(o.pos, i * 3); S.set(o.size, i * 3); M.set(o.meta, i * 4); col.set(o.color as string).toArray(C, i * 3) })
+    const n = list.length, P = new Float32Array(n * 3), S = new Float32Array(n * 3), H = new Float32Array(n).fill(1), C = new Float32Array(n * 3), M = new Float32Array(n * 4), col = new Color()
+    list.forEach((o, i) => { P.set(o.pos, i * 3); S.set(o.size, i * 3); M.set(o.meta, i * 4); H[i] = o.shade ?? 1; col.set(o.color as string).toArray(C, i * 3) })
     g.setAttribute('iPos', new InstancedBufferAttribute(P, 3)); g.setAttribute('iSize', new InstancedBufferAttribute(S, 3))
     g.setAttribute('iColor', new InstancedBufferAttribute(C, 3).setUsage(DynamicDrawUsage)); g.setAttribute('iMeta', new InstancedBufferAttribute(M, 4))
-    g.instanceCount = n
+    g.setAttribute('iShade', new InstancedBufferAttribute(H, 1)); g.instanceCount = n
     const m = new Mesh(g, mat); m.frustumCulled = false
     return m
   }
   private buildTerrain() {
-    const t = TONES[this.opt.theme], low = new Color(t.low), high = new Color(t.high)
+    const t = TONES[this.opt.theme], low = new Color(t.low), high = new Color(t.high), shade = bakeShade()
     const list = CELLS.map((cell, i): Inst => {
       const tone = weaveTone(cell), k = Math.round(Math.min(1, cell.h / 340) * 5) / 5
       const color = tone === 4 ? t.water : tone === 3 ? t.edge : tone === 2 ? t.heart : tone === 1 ? t.motif : low.clone().lerp(high, k)
       // întâi conturul, apoi rând cu rând, ca la războiul de țesut
       const order = cell.edge ? (0.28 * (Math.atan2(cell.z - CENTER[1], cell.x - CENTER[0]) + Math.PI)) / (2 * Math.PI) : 0.32 + 0.68 * (cell.r / geo.rows)
       const dist = Math.min(1, Math.hypot(cell.x - CENTER[0], cell.z - CENTER[1]) / 20)
-      return { pos: [cell.x, 0, cell.z], size: [CELL * 0.93, cell.river ? heightOf(cell.h) * 0.8 : heightOf(cell.h), CELL * 0.93], color, meta: [i * 0.37 + 1, order, 0, dist] }
+      return { pos: [cell.x, 0, cell.z], size: [CELL * 0.93, cell.river ? heightOf(cell.h) * 0.8 : heightOf(cell.h), CELL * 0.93], color, meta: [i * 0.37 + 1, order, 0, dist], shade: shade[i] }
     })
     return this.mesh(list, this.material(true))
   }
-  private buildCity(id: CityId) {
-    const [cx, cz] = project(CITIES.find((c) => c.id === id)!.at), s = LANDMARK_SCALE[id], boxes = LANDMARKS[id]()
+  private anchorOf(id: CityId, s: number) {
+    const [cx, cz] = project(CITIES.find((c) => c.id === id)!.at)
     let y0 = 0
     for (const [dx, dz] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) y0 = Math.max(y0, groundAt(cx + dx * s, cz + dz * s))
-    this.anchors.push({ id, v: new Vector3(cx, y0 + 0.2, cz) })
-    const list = boxes.map(([x, y, z, w, h, d, color, rot = 0]): Inst => ({ pos: [cx + x * s, y0 + y * s, cz + z * s], size: [w * s, h * s, d * s], color, meta: [0, Math.min(1, (Math.abs(x) + y) / 4), rot, y0] }))
-    list.unshift({ pos: [cx, y0 - 0.3, cz], size: [s * 4, 0.32, s * 3.4], color: '#34634B', meta: [0, 0, 0, y0 - 0.3] })
-    const m = this.mesh(list, this.material(false)); m.visible = false
-    return m
+    this.anchors.push({ id, v: new Vector3(cx, y0 + 0.2, cz) }); return [cx, y0, cz] as const
+  }
+  private buildCity(id: CityId) {
+    const hero = !!this.opt.hero, s = hero ? 0.25 : LANDMARK_SCALE[id], [x, y, z] = this.anchorOf(id, hero ? 1.6 : s)
+    const knots: Knot[] = hero ? skyline() : [[0, -0.5, 0, 4, 0.52, 3.4, '#34634B', 0] as const, ...LANDMARKS[id]()].map(([bx, by, bz, w, h, d, c, r = 0]) => ({ x: bx, y: by, z: bz, w, h, d, c, r, t0: 0, t1: 9999, lit: false }))
+    const f = new BoxField(knots), g = new Group(); g.add(f.mesh, f.glow); g.position.set(x, y, z); g.scale.setScalar(s); if (hero) g.rotation.y = 0.12; g.visible = false
+    f.update(2050, -1, 1e-3); this.cities.set(id, { f, g, k: { v: 0 } }); this.scene.add(g)
   }
   private buildLayer(id: LayerId) {
     const list: Inst[] = []
@@ -192,9 +209,9 @@ export class WovenMap {
   u(name: 'uAssemble' | 'uRise') { return (this.terrain.material as ShaderMaterial).uniforms[name] as { value: number } }
   private tween(target: object, vars: gsap.TweenVars) { return gsap.to(target, { ...vars, duration: this.opt.reduced ? 0 : vars.duration, onUpdate: () => this.invalidate(), onComplete: () => this.invalidate() }) }
   growCity(id: CityId | 'all', on = true, duration = 1.4) {
-    for (const [k, m] of this.cities) if (id === 'all' || k === id) {
-      const g = (m.material as ShaderMaterial).uniforms.uGrow; if (on) m.visible = true
-      gsap.killTweensOf(g); this.tween(g, { value: on ? 1 : 0, duration, ease: 'power2.out' })
+    for (const [k, c] of this.cities) if (id === 'all' || k === id) {
+      c.g.visible = true; gsap.killTweensOf(c.k)
+      gsap.to(c.k, { v: on ? 1 : 0, duration: this.opt.reduced ? 0 : duration, ease: 'power2.out', onUpdate: () => { c.f.update(2050, -1, Math.max(1e-3, c.k.v)); this.invalidate() }, onComplete: () => { c.f.update(2050, -1, on ? 1 : 1e-3); c.g.visible = on; this.invalidate() } })
     }
   }
   setLayer(id: LayerId, on: boolean) {
@@ -223,7 +240,7 @@ export class WovenMap {
   /** Distanța la care întreaga țară încape în cadru. */
   get overviewDist() { const a = this.camera.aspect; return Math.min(92, a > 1 ? 66 : Math.max(66, 60 / a)) }
   overview(duration = 2) { this.focus(null); return this.fly(new Vector3(CENTER[0], 0, CENTER[1]), this.overviewDist, 0.62, -0.18, duration) }
-  goTo(id: CityId, duration = 2.2) { const a = this.anchors.find((c) => c.id === id)!; this.focus(id); return this.fly(a.v.clone().add(new Vector3(0, 0.5, 0)), this.camera.aspect > 1.25 ? 14 : 17, 1.0, -0.42, duration) }
+  goTo(id: CityId, duration = 2.2) { const a = this.anchors.find((c) => c.id === id)!; this.focus(id); return this.fly(a.v.clone().add(new Vector3(0, 0.5, 0)), this.camera.aspect > 1.25 ? 12.5 : 16, 1.06, -0.42, duration) }
   anchor(id: CityId) { return this.anchors.find((c) => c.id === id)!.v }
   focus(id: CityId | null) {
     const f = (this.terrain.material as ShaderMaterial).uniforms.uFocus.value as Vector3
@@ -278,10 +295,21 @@ export class WovenMap {
     this.disposed = true; cancelAnimationFrame(this.raf); this.ro.disconnect(); this.io.disconnect(); this.controls?.dispose()
     document.removeEventListener('visibilitychange', this.onVis); this.canvas.removeEventListener('wheel', this.onWheel)
     gsap.killTweensOf(this.pose); gsap.killTweensOf(this.shift)
+    this.canvas.removeEventListener('webglcontextlost', this.lost); this.canvas.removeEventListener('webglcontextrestored', this.back)
+    for (const c of this.cities.values()) { gsap.killTweensOf(c.k); this.scene.remove(c.g); c.f.dispose() }
     this.scene.traverse((o) => { if (o instanceof Mesh) { gsap.killTweensOf((o.material as ShaderMaterial).uniforms.uGrow); o.geometry.dispose(); (o.material as ShaderMaterial).dispose() } })
     this.renderer.dispose()
   }
 }
-export function hasWebGL(): boolean {
-  try { const c = document.createElement('canvas'); return !!c.getContext('webgl2') } catch { return false }
+/** Umbre coapte o singură dată din relieful real al hărții: soare din sud-vest, plus ocluzie din cele opt celule vecine. */
+function bakeShade(): number[] {
+  const at = new Map(CELLS.map((c) => [c.r * 1000 + c.c, heightOf(c.h)]))
+  return CELLS.map((c) => {
+    const h = heightOf(c.h); let lit = 1, occ = 0
+    for (let i = 1; i < 12; i++) { const n = at.get((c.r + Math.round(i * 0.62)) * 1000 + c.c - Math.round(i * 0.78)); if (n !== undefined) lit = Math.min(lit, 1 - Math.max(0, Math.min(1, (n - h - i * CELL * 0.4) * 5))) }
+    for (let y = -1; y < 2; y++) for (let x = -1; x < 2; x++) occ += Math.max(0, (at.get((c.r + y) * 1000 + c.c + x) ?? h) - h)
+    const w = at.get((c.r + 1) * 1000 + c.c - 1) ?? h, e = at.get((c.r - 1) * 1000 + c.c + 1) ?? h, slope = Math.max(-0.35, Math.min(0.35, (e - w) * 1.1))
+    return Math.max(0, Math.min(1.2, (0.35 + 0.65 * lit) * (0.86 + slope) - Math.min(0.3, occ * 0.35) + 0.08))
+  })
 }
+export { hasWebGL } from './webgl'
