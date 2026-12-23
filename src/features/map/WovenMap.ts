@@ -127,7 +127,7 @@ export class WovenMap {
   private material(terrain: boolean, pulse = false) {
     return new ShaderMaterial({
       vertexShader: VERT, fragmentShader: FRAG,
-      uniforms: { uAssemble: { value: 1 }, uRise: { value: 1 }, uGrow: { value: 0 }, uTime: { value: 0 }, uTerrain: { value: terrain ? 1 : 0 }, uPulse: { value: pulse ? 1 : 0 }, uFocus: { value: new Vector3() }, uFocusColor: { value: new Color('#A8C9DC') } },
+      uniforms: { uAssemble: { value: 1 }, uRise: { value: 1 }, uGrow: { value: 0 }, uTime: { value: 0 }, uTerrain: { value: terrain ? 1 : 0 }, uPulse: { value: pulse ? 1 : 0 }, uFocus: { value: new Vector3() }, uFocusColor: { value: new Color('#F3F3E9') } },
     })
   }
   private mesh(list: Inst[], mat: ShaderMaterial) {
