@@ -20,7 +20,7 @@ export function Hero() {
   useEffect(() => {
     let dead = false, off = () => {}
     const intro = run > 0 || !(reduced || seen() || location.hash.length > 1 || scrollY > 200)
-    if (intro) setYear(2026)
+    setYear(intro ? 2026 : 2050)
     void import('../features/map/WovenMap').then(({ WovenMap, hasWebGL }) => {
       if (dead || !canvas.current) return
       if (!hasWebGL()) { setYear(2050); return }

@@ -58,7 +58,7 @@ export default function MapSection() {
     <section id="map" className={`mapsec${sel ? ' picked' : ''}`} aria-labelledby="map-t">
       <div ref={host} className="stage">
         {show3d ? <><canvas ref={canvas} tabIndex={0} aria-label={t('map.canvas')} role="application" onKeyDown={key} />
-          <div className={`labels${city ? ' dim' : ''}`}>{CITIES.map((c) => <button key={c.id} tabIndex={-1} aria-hidden="true" className={c.id === city ? 'on' : ''} ref={(el) => { labels.current[c.id] = el }} onClick={() => choose(c.id)}><span>{pick(c.name)}</span></button>)}</div>{lost && <p className="lostmsg" role="status">{t('common.lost')}</p>}</>
+          <div className={`labels${city ? ' dim' : ''}`}>{CITIES.map((c) => <button key={c.id} tabIndex={-1} aria-hidden="true" className={c.id === city ? 'on' : ''} ref={(el) => { labels.current[c.id] = el }} onClick={() => choose(c.id)}><span>{pick(c.name)}</span></button>)}</div>{lost && <div className="lostw"><Suspense fallback={null}><FlatMap city={city} layers={layers} onPick={choose} /></Suspense><p className="lostmsg" role="status">{t('common.lost')}</p></div>}</>
           : <Suspense fallback={null}><FlatMap city={city} layers={layers} onPick={choose} /></Suspense>}
       </div>
       <div className="mapui wrap">

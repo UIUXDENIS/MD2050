@@ -33,7 +33,7 @@ function art(a: Allocation, sc: Scores, comp: Comp, x: number, y: number, w: num
 export function compose(a: Allocation, sc: Scores, t: PosterText, fmt: Format, comp: Comp): { w: number; h: number; ops: Op[] } {
   const [w, h] = FORMATS[fmt], ops: Op[] = [{ k: 'r', x: 0, y: 0, w, h, f: comp === 'medal' ? '#A8C9DC' : I }], lines = t.title.split('\n'), wide = fmt === 'wide', cap = t.font.startsWith('Manrope') ? 0.61 : 0.585
   const fit = (max: number, top: number) => Math.min(top, ...lines.map((l) => max / (l.length * cap)))
-  const stats = (x: number, y: number, cols: number, dx: number, dy: number, z: number) => INDICATORS.forEach((id, i) => { const px = x + (i % cols) * dx, py = y + Math.floor(i / cols) * dy; ops.push({ k: 't', x: px, y: py, s: String(Math.round(sc[id])), z, f: 'Manrope Variable', w: z * 1.6, b: 750 }, { k: 't', x: px + z * 1.5, y: py - 1, s: t.indicators[id], z: z * 0.66, f: 'Manrope Variable', w: 0, b: 620, max: dx - z * 1.7 }) })
+  const stats = (x: number, y: number, cols: number, dx: number, dy: number, z: number) => INDICATORS.forEach((id, i) => { const px = x + (i % cols) * dx, py = y + Math.floor(i / cols) * dy; ops.push({ k: 't', x: px, y: py, s: String(Math.round(sc[id])), z, f: 'Manrope Variable', w: z * 1.6, b: 750 }, { k: 't', x: px + z * 1.5, y: py - 1, s: t.indicators[id], z: z * 0.66, f: 'Manrope Variable', w: 0, b: 620, max: dx - z * 1.95 }) })
   const mark = (x: number, y: number, lw: number) => { const z = lw / wordmark.w; ops.push({ k: 'p', d: wordmark.d, x, y, z, f: K }, { k: 'p', d: wordmark.dot, x: x + wordmark.dotX * z, y: y + wordmark.dotY * z, z, f: F }) }
   if (wide) {
     ops.push(...art(a, sc, comp, 620, comp === 'medal' ? 24 : 0, 580, comp === 'medal' ? 580 : h)); const z = fit(520, 92)

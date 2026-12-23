@@ -7,9 +7,11 @@ const wake: (() => void)[] = [], pending: Promise<unknown>[] = []
 function whenNear(id: string) {
   if (isServer) return Promise.resolve()
   return new Promise<void>((ok) => {
-    wake.push(ok)
-    const look = () => { const el = document.getElementById(id); if (!el) { setTimeout(look, 60); return } const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); ok() } }, { rootMargin: '120% 0px' }); io.observe(el) }
-    look()
+    // Elementul se caută de fiecare dată: React poate înlocui nodul între timp.
+    const look = () => { const r = document.getElementById(id)?.getBoundingClientRect(); if (r && r.top < innerHeight * 2.4 && r.bottom > -innerHeight * 1.4) end() }
+    const end = () => { removeEventListener('scroll', look); removeEventListener('resize', look); clearInterval(tick); ok() }
+    const tick = setInterval(look, 700)
+    wake.push(end); addEventListener('scroll', look, { passive: true }); addEventListener('resize', look); requestAnimationFrame(look)
   })
 }
 /** Înainte de schimbarea limbii, toate capitolele trebuie să fie active, altfel ar rămâne în limba veche. */

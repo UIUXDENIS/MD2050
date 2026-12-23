@@ -6,13 +6,13 @@
 | Token | Hex | Rol |
 |---|---|---|
 | `--carbon` | #101410 | text, fondul hărții |
-| `--lime` | #D4FA52 | acțiune și **imaginat**; fondul manifestului |
+| `--lime` | #D4FA52 | acțiune și **imaginat**; fondul agriculturii și al manifestului |
 | `--ivory` | #F3F3E9 | fond editorial; pe hartă: **există** |
 | `--forest` | #34634B | teren, date |
 | `--sky` | #A8C9DC | apă, deschidere, simulator |
 
 Regulă semantică pe hartă: alb = există, lime = imaginat. Relieful nu folosește lime. Statutul e dublat de formă (pătrat / romb) și de text.
-Fiecare capitol are un singur fond: cer, fildeș, carbon, cer, lime, fildeș.
+Fiecare capitol are un fond dominant din paletă, iar vecinii nu îl repetă, cu excepția trecerii continue simulator–poveste.
 
 ## Tipografie
 - Titluri: Space Grotesk 600, spațiere −0,045 până la −0,065em, interlinie 0,86–1. În rusă: Manrope 600.
@@ -39,3 +39,12 @@ Numerele 01–17 din brief rămân în documentație. În interfață folosim nu
 
 ## Extindere
 Domeniu nou: `DOMAINS` și ponderi în `model.ts`, icon în `icons.ts`, `DYE` și `MOTIF` în `carpet.ts`, numele în cele trei limbi. TypeScript semnalează intrările lipsă din cod.
+
+## Scene 3D (V2)
+- Totul este făcut din cutii, pe o placă cu ciucuri de covor. Trusa: `src/features/scenes/kit.ts`.
+- `t0` și `t1` sunt anii în care un obiect apare și dispare. Lime apare doar pe obiecte noi, cu excepția crucilor de pe cupole.
+- Material mat, soare cald, umbră rece. Imaginile statice fac media a 36 de lumini cu umbre.
+- Tonuri de material în plus față de paletă, doar în scene: lemn, piatră, țiglă, asfalt.
+
+## Imaginat și real
+Pătrat = există. Romb lime conturat = imaginat. Mereu și în text.

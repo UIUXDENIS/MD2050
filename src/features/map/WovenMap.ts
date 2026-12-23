@@ -222,6 +222,8 @@ export class WovenMap {
   }
   /** Mută camera pe o sferă în jurul unui punct: azimut și înălțime în radiani. */
   place(at: Vector3, dist: number, polar: number, azimuth: number) {
+    // ceața urmează camera: țara rămâne clară de departe, iar orizontul se estompează doar de aproape
+    if (this.opt.hero) ((this.terrain.material as ShaderMaterial).uniforms.uFogR.value as Vector2).set(dist + 3, dist + 36)
     this.target.copy(at)
     this.camera.position.set(at.x + dist * Math.sin(polar) * Math.sin(azimuth), at.y + dist * Math.cos(polar), at.z + dist * Math.sin(polar) * Math.cos(azimuth))
     if (this.controls) { this.controls.target.copy(at); this.controls.update() } else this.camera.lookAt(at)

@@ -6,7 +6,7 @@ const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || und
 for (const l of ['ro', 'en', 'ru']) {
   const p = await b.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' })
   await p.goto(`http://localhost:4173/${l === 'ro' ? '' : l + '/'}`)
-  await p.addStyleTag({ content: '.top nav,.hero-foot,.hero .btn,.edge{display:none!important}.brand svg{height:2.6rem!important}.hero{min-height:0!important}.hero-copy{bottom:2.6rem!important;width:52vw!important}.hero-copy p{margin-bottom:0!important}.hero h1{font-size:4.5rem!important}' })
+  await p.addStyleTag({ content: '.tools,.cur,.hero-foot,.hero .btn,.edge,.thread{display:none!important}.brand svg{height:2.2rem!important}.hero{min-height:0!important}.hero-copy{bottom:2.4rem!important;width:44vw!important}.hero-copy p{margin-bottom:0!important}.hero h1{font-size:3.9rem!important}' })
   await p.waitForTimeout(2500); await p.screenshot({ path: `public/og/md2050-${l}.png` }); await p.close()
 }
 await b.close()

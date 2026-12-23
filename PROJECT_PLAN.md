@@ -17,16 +17,24 @@ Intro → Moldova astăzi → Harta → Simulatorul → Manifestul → Surse. Fi
 | 1 Research & Strategy | gata |
 | 2 Visual Identity & Design System | gata pentru ce folosește versiunea actuală |
 | 3 Vertical Slice | gata: intro, un capitol editorial, scenă 3D, simulator, responsive |
-| 4 Core Experience | neînceput: capitolele 04–10; din 03 există scenariile celor 7 orașe pe hartă |
-| 5 Interactive Features | parțial: harta 3D, simulatorul și posterul sunt gata; lipsesc Time Portal, O zi în 2050, Before & After |
-| 6 Community | neînceput: Capsula timpului, moderare, anti-spam |
-| 7 QA | parțial: vezi docs/TEST_REPORT.md |
-| 8 Launch | parțial: SEO și carduri sociale; lipsesc case study-ul și materialele de promovare |
+| 4 Core Experience | gata |
+| 5 Interactive Features | gata; O zi în 2050 are un personaj din șase |
+| 6 Community | mod local gata; backendul este scris, dar nerulat |
+| 7 QA | automat gata; dispozitive reale și cititoare de ecran, nu |
+| 8 Launch | pregătit: SEO, carduri, case study, instrucțiuni. Publicarea așteaptă acordul autorului |
+
+## Ce urmează
+1. Test pe telefoane reale, Safari și Firefox.
+2. Revizuire nativă pentru rusă și engleză; verificarea cifrelor cu PDF-ul BNS.
+3. Proiect Supabase, dacă vrei capsulă publică.
+4. Celelalte cinci personaje.
+5. Fotografii proprii pentru „Acum și atunci”.
 
 ## Decizii tehnice
 - **Three.js direct, fără React Three Fiber/Drei.** O singură scenă, 5.027 de noduri într-un singur draw call, shader propriu. R3F ar fi adăugat greutate fără câștig.
 - **Fără MapLibre și D3.** Harta este o scenă proprie, iar graficele sunt CSS/SVG simple.
-- **Fără Lenis și ScrollTrigger.** Derularea nativă ajunge; GSAP este folosit pentru cronologia introducerii și mișcarea camerei.
+- **Fără Lenis.** Derularea rămâne nativă. ScrollTrigger face trei lucruri: marginile în trepte, titlurile și parallaxul imaginilor mari.
+- **Imagini randate din propriile scene**, nu WebGL peste tot: cel mult trei scene 3D pe pagină, eliberate când ies din zonă.
 - **Fără Zustand.** Starea este locală fiecărei secțiuni.
 - **Fără IBM Plex Mono.** Două familii ajung. Space Grotesk nu are chirilice, deci titlurile în rusă folosesc Manrope.
 - **Supabase** intră abia în Faza 6. Cere un cont și acordul autorului.

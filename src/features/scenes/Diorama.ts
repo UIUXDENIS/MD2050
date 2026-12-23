@@ -68,6 +68,8 @@ export class Diorama {
   private hemi = new HemisphereLight('#dfeef5', '#8d8468', 1.4)
   private year = 2026
   private raf = 0; private on = false; private dirty = true; private last = 0; private slow = 0; private dpr: number
+  /** Ridică scena în cadru, ca panoul de jos să nu o acopere (fracție din înălțime). */
+  lift = 0
   private view?: View; private azShift = 0; private polarShift = 0
   private ro?: ResizeObserver; private io?: IntersectionObserver
   constructor(private canvas: HTMLCanvasElement, private opt: { reduced: boolean; still?: boolean; onLost?: () => void }) {
@@ -99,7 +101,7 @@ export class Diorama {
   look() {
     const v = this.view; if (!v) return
     const a = this.camera.aspect, d = v.dist * Math.max(1, 1.5 / a) * (a < 1 ? 0.8 : 1), p = Math.max(0.35, Math.min(1.42, v.polar + this.polarShift)), z = v.az + this.azShift, at = new Vector3(...v.at)
-    this.camera.fov = v.fov ?? 30; this.camera.position.set(at.x + d * Math.sin(p) * Math.sin(z), at.y + d * Math.cos(p), at.z + d * Math.sin(p) * Math.cos(z)); this.camera.lookAt(at); this.camera.updateProjectionMatrix(); this.invalidate()
+    this.camera.fov = v.fov ?? 30; this.camera.position.set(at.x + d * Math.sin(p) * Math.sin(z), at.y + d * Math.cos(p), at.z + d * Math.sin(p) * Math.cos(z)); this.camera.lookAt(at); if (this.lift) { const s = this.renderer.getSize(new Vector2()); this.camera.setViewOffset(s.x, s.y, 0, s.y * this.lift * (a > 1 ? 1 : 0), s.x, s.y) } this.camera.updateProjectionMatrix(); this.invalidate()
   }
   resize() { const e = this.canvas.parentElement!; if (!e.clientWidth) return; this.renderer.setPixelRatio(this.dpr); this.renderer.setSize(e.clientWidth, e.clientHeight, false); this.camera.aspect = e.clientWidth / e.clientHeight; this.look() }
   invalidate() { this.dirty = true; this.kick() }

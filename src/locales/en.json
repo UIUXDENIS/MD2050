@@ -323,7 +323,7 @@
     "concept": "A 3D illustration we imagined, not a photograph.",
     "loadFail": "This part didn’t load.",
     "retry": "Try again",
-    "lost": "The 3D view stopped. Here is a still image until it restarts."
+    "lost": "The 3D view stopped. Here is a static version until it restarts."
   },
   "cities": {
     "title": "Seven towns, seven different futures.",
@@ -597,8 +597,8 @@
     "now": "In 2025 there were {{d}} doctors and {{n}} nurses and other mid-level medical staff per 10,000 people. Women live {{f}} years on average, men {{m}}.",
     "vision": "In Cahul, recovery after an accident begins in the warm water beneath the town. You can see a doctor from home, but somebody also comes to the door.",
     "toolTitle": "Place five health centres on the map",
-    "toolHelp": "Press the map or choose a town. The bright area is within 25 km in a straight line.",
-    "cover": "{{p}}% of the territory within 25 km",
+    "toolHelp": "Press the map or choose a town. The bright area is within 40 km in a straight line.",
+    "cover": "{{p}}% of the territory within 40 km",
     "left": "{{n}} centres left",
     "clear": "Start over",
     "best": "Show a very good layout",

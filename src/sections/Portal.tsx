@@ -23,7 +23,7 @@ export default function Portal() {
     void Promise.all([import('../features/scenes/Diorama'), import('../features/scenes/scenes'), import('../features/map/webgl')]).then(([a, b, w]) => {
       if (dead) return
       setLib({ ...a, ...b } as Lib); if (!w.hasWebGL() || !canvas.current) return
-      dio.current = new a.Diorama(canvas.current, { reduced, onLost: () => setLost(true) }); canvas.current.addEventListener('webglcontextrestored', () => setLost(false)); setLive(true)
+      dio.current = new a.Diorama(canvas.current, { reduced, onLost: () => setLost(true) }); dio.current.lift = 0.07; canvas.current.addEventListener('webglcontextrestored', () => setLost(false)); setLive(true)
     }).catch(() => setLive(false))
     return () => { dead = true; setLive(false); dio.current?.dispose(); dio.current = null }
   }, [near, reduced])
@@ -46,11 +46,11 @@ export default function Portal() {
           onPointerDown={(e) => { drag.current = { x: e.clientX, a: base } }} onPointerMove={(e) => { if (drag.current && e.buttons) dio.current?.orbit(drag.current.a - (e.clientX - drag.current.x) * 0.004) }} onPointerUp={() => { drag.current = null }} />}
       </div>
       <div className="wrap pui">
-        <div className="phead"><h2 id="portal-t">{t('portal.title')}</h2><p>{t('portal.lead')}</p></div>
+        <div className="phead"><h2 id="portal-t">{t('portal.title')}</h2><p>{t('portal.lead')}</p><div className="seg" role="group" aria-label={t('portal.place')}>{PLACES.map((p) => <button key={p} aria-pressed={p === place} onClick={() => setPlace(p)}>{t(`portal.places.${p}`)}</button>)}</div></div>
         <strong className="pyear" aria-hidden="true">{Math.round(year)}</strong>
         <div className="pctl">
-          <div className="ptext"><div className="seg" role="group" aria-label={t('portal.place')}>{PLACES.map((p) => <button key={p} aria-pressed={p === place} onClick={() => setPlace(p)}>{t(`portal.places.${p}`)}</button>)}</div><p aria-live={play ? 'off' : 'polite'}>{text}</p></div>
-          <dl className="pbars" aria-label={t('portal.changed')}><dt className="cap">{t('portal.changed')}</dt>{TAGS.filter((g) => knots.some((k) => k.tag === g && (k.t0 || k.t1 < 9000))).map((g) => <div key={g}><dt>{t(`portal.tag.${g}`)}</dt><dd style={{ '--v': change[g] ?? 0 } as React.CSSProperties}><span className="sr">{Math.round((change[g] ?? 0) * 100)}%</span></dd></div>)}</dl>
+          <div className="ptext"><p aria-live={play ? 'off' : 'polite'}>{text}</p></div>
+          <div className="pbarw"><p className="cap">{t('portal.changed')}</p><dl className="pbars">{TAGS.filter((g) => knots.some((k) => k.tag === g && (k.t0 || k.t1 < 9000))).map((g) => <div key={g}><dt>{t(`portal.tag.${g}`)}</dt><dd style={{ '--v': change[g] ?? 0 } as React.CSSProperties}><span className="sr">{Math.round((change[g] ?? 0) * 100)}%</span></dd></div>)}</dl></div>
           <div className="ptime">
             <button className="btn dark" onClick={() => { if (!play && yr.current >= Z) setYear(A); setPlay(!play) }}>{play ? t('portal.pause') : t('portal.play')}</button>
             <div className="prange" style={{ '--v': (year - A) / (Z - A) } as React.CSSProperties}><input type="range" min={A} max={Z} step={1} value={Math.round(year)} aria-label={t('portal.year')} onInput={(e) => { setPlay(false); setYear(+e.currentTarget.value) }} onChange={() => {}} />

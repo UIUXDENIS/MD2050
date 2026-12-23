@@ -45,7 +45,7 @@ export const MIXED: Crop[] = MONO.map((_, i) => { const c = i % F_COLS, r = Math
 export const STEPS = [15, 20, 15, 12, 8, 20, 10]
 
 /* ---- Sănătate: acoperire pe celulele reale ale hărții ---- */
-export const RADIUS_KM = 25
+export const RADIUS_KM = 40
 const near = (a: { x: number; z: number }, b: { x: number; z: number }) => Math.hypot(a.x - b.x, a.z - b.z) * 10 <= RADIUS_KM
 export const covered = (hubs: { x: number; z: number }[]) => CELLS.map((c) => hubs.some((h) => near(c, h)))
 export const coverage = (hubs: { x: number; z: number }[]) => covered(hubs).filter(Boolean).length / CELLS.length

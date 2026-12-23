@@ -17,6 +17,20 @@ Consultate la 23.12.2026.
 | Pasageri în transportul public | 356,8 mil. (2025) | p. 36 |
 | Abonați bandă largă la 100 loc. | 40,4 (2025) | p. 46 |
 | Arii protejate din zonele-cheie de biodiversitate | 5,61% (2025) | p. 47 |
+| Pasageri: autobuz, troleibuz, tren | 113,3 / 217,2 / 0,3 mil. (2025) | p. 36 |
+| Decedați în accidente rutiere | 189 (2025) | p. 25 |
+| Medici; personal medical mediu la 10.000 loc. | 52,0; 96,0 (2025) | p. 21 |
+| Vizitatori la muzee | 854,9 mii (2025), 707,7 mii (2022) | p. 23 |
+| Ocupare în agricultură, 20–64 ani | 13,5% (2025) | p. 14 |
+| Salariu mediu brut; în informații și comunicații | 15.472,1; 35.745,6 lei (2025) | p. 15 |
+| Populația celor 7 orașe | 567,0 / 90,9 / 26,5 / 22,2 / 22,2 / 21,1 / 19,1 mii | BNS, RPL 2024 |
+| Elevi la cel puțin nivelul 2: matematică, citire, științe | 44 / 48 / 54%; OCDE 65 / 69 / 74% | OCDE, PISA 2025 |
+| Exporturi IT către UE | 285,5 mil. € (2025), 238,7 (2024) | BNM, prin EU Neighbours East |
+| Capacitatea benzilor de stradă | 600–25.000 oameni/oră | NACTO, Transit Street Design Guide |
+| Scoarța pe lista UNESCO | 2016 | UNESCO, 01167 |
+
+Consumul mediu de 469 MW = 4.111.963 MWh / 8.760 h, calcul propriu.
+**Ipoteze educaționale, nu date:** forma zilei și randamentele din capitolul Energie, punctele din Agricultură, împărțirea celor 100 de lei, toate scorurile simulatorului.
 
 Breviarul BNS: https://statistica.gov.md/files/files/publicatii_electronice/Moldova_in_cifre/2026/Breviar_2026_rom.pdf
 Recensământ: https://statistica.gov.md/en/final-results-of-the-2024-population-and-housing-census-geographical-10121_61877.html

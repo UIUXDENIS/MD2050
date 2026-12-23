@@ -323,7 +323,7 @@
     "concept": "Ilustrație 3D imaginată de noi, nu fotografie.",
     "loadFail": "Această parte nu s-a încărcat.",
     "retry": "Încearcă din nou",
-    "lost": "Grafica 3D s-a oprit. Vezi imaginea statică până repornește."
+    "lost": "Grafica 3D s-a oprit. Vezi varianta statică până repornește."
   },
   "cities": {
     "title": "Șapte orașe, șapte viitoruri diferite.",
@@ -597,8 +597,8 @@
     "now": "La 10 000 de locuitori reveneau {{d}} de medici în 2025 și {{n}} de asistenți și alt personal medical mediu. O femeie trăiește în medie {{f}} ani, un bărbat {{m}}.",
     "vision": "La Cahul, recuperarea după un accident începe în apa caldă de sub oraș. Consultația se poate face de acasă, dar cineva vine și la ușă.",
     "toolTitle": "Pune cinci centre de sănătate pe hartă",
-    "toolHelp": "Apasă pe hartă sau alege un oraș. Zona luminoasă e la cel mult 25 km în linie dreaptă.",
-    "cover": "{{p}}% din teritoriu la cel mult 25 km",
+    "toolHelp": "Apasă pe hartă sau alege un oraș. Zona luminoasă e la cel mult 40 km în linie dreaptă.",
+    "cover": "{{p}}% din teritoriu la cel mult 40 km",
     "left": "Mai ai {{n}} centre",
     "clear": "Ia-le de la capăt",
     "best": "Arată o așezare foarte bună",
