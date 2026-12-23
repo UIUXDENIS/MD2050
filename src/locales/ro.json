@@ -1,0 +1,94 @@
+{
+  "meta": { "title": "MD.2050: Designing Tomorrow", "desc": "O călătorie interactivă prin posibilitățile Republicii Moldova în anul 2050. O inițiativă creativă independentă DEN Studio." },
+  "skipToContent": "Sari la conținut",
+  "nav": { "label": "Capitole", "today": "Moldova astăzi", "map": "Harta", "sim": "Simulatorul", "manifest": "Manifestul", "sources": "Surse", "lang": "Limba", "menu": "Meniu", "close": "Închide", "progress": "Cât ai parcurs din proiect" },
+  "sound": { "on": "Pornește sunetul", "off": "Oprește sunetul", "volume": "Volum" },
+  "hero": { "title": "Viitorul nu este ceva ce așteptăm. Este ceva ce construim.", "sub": "O călătorie interactivă prin posibilitățile Republicii Moldova în anul 2050.", "cta": "Explorează viitorul", "skip": "Sari peste introducere", "replay": "Reia introducerea", "concept": "Orașul din imagine este un scenariu imaginat.", "mapAlt": "Harta Republicii Moldova țesută din noduri, în relief, cu Porțile Orașului crescând deasupra Chișinăului." },
+  "today": {
+    "title": "Înainte de 2050, să numărăm ce avem.",
+    "lead": "Fiecare nod din țesătura de mai jos înseamnă 5 000 de oameni. Schimbă întrebarea și aceeași țară se colorează altfel.",
+    "modes": { "all": "Câți suntem", "area": "Unde locuim", "loss": "Câți am pierdut" },
+    "modesLabel": "Alege întrebarea",
+    "all": { "big": "2 409,2 mii", "text": "de oameni locuiau obișnuit în țară la recensământul din 2024.", "alt": "482 de noduri, fiecare de 5 000 de oameni." },
+    "area": { "big": "53,6% la sat", "text": "1 290,2 mii de oameni trăiesc în sate și 1 119,0 mii în orașe. BNS numește Moldova practic cea mai rurală țară din Europa.", "alt": "258 de noduri rurale și 224 de noduri urbane.", "rural": "Sat", "urban": "Oraș" },
+    "loss": { "big": "−49,9 mii", "text": "de oameni în doi ani: de la 2 415,5 mii la 1 ianuarie 2024 la 2 365,6 mii la 1 ianuarie 2026. Zece noduri desprinse din margine.", "alt": "483 de noduri, dintre care 10 desprinse.", "lost": "Pierduți în doi ani" },
+    "migTitle": "Plecările încetinesc, dar nu s-au oprit.",
+    "migText": "Migrația netă în mii de persoane. Fiecare fir care atârnă înseamnă o mie de oameni plecați în plus față de cei veniți.",
+    "powerTitle": "Din cât curent consumăm, producem puțin peste un sfert.",
+    "powerText": "Producția primară față de consumul intern brut de energie electrică, în GWh. În 2024 producția a coborât la 651 GWh; în 2025 a revenit la 1 163.",
+    "powerMade": "Produs", "powerUsed": "Consumat", "powerRatio": "{{v}}% din consum",
+    "ren": "Energia regenerabilă în consumul final brut de energie a fost de 20,8% în 2024, după 23,0% în 2023.",
+    "lifeTitle": "O femeie trăiește, în medie, cu aproape nouă ani mai mult decât un bărbat.",
+    "lifeText": "Speranța de viață la naștere, în ani.", "men": "Bărbați", "women": "Femei",
+    "pupilsTitle": "Mai mulți elevi și studenți", "pupilsUnit": "mii, anul de studii 2025/26",
+    "passTitle": "Mai mulți călători în transportul public", "passUnit": "milioane de pasageri în 2025",
+    "netTitle": "Mai multe conexiuni la internet", "netUnit": "abonați în bandă largă la 100 de locuitori, 2025",
+    "agriTitle": "Recolta urmează vremea", "agriText": "Producția în mii de tone. Diferența dintre un an bun și unul secetos arată cât de expusă este agricultura.", "cereals": "Cereale și leguminoase", "grapes": "Struguri",
+    "gdpTitle": "Economia, în 2025", "gdpUnit": "miliarde de lei, PIB nominal", "gdpText": "Creștere reală de 2,4% față de 2024. Pe locuitor revin 149 752 de lei.",
+    "natTitle": "Natura protejată", "natUnit": "arii protejate din zonele-cheie pentru biodiversitate, 2025",
+    "missing": "Nu am inclus calitatea aerului, ponderea ramurilor în PIB și starea drumurilor: nu am găsit pentru ele o cifră recentă, verificată direct la sursa oficială. Apar aici ca indisponibile.",
+    "source": "Sursa", "table": "Vezi datele ca tabel", "year": "An"
+  },
+  "map": {
+    "title": "O țară pe care o poți roti.",
+    "lead": "Alege un oraș ca să vezi ce ar putea deveni sau pornește turul. Tot ce este verde-lime e imaginat; tot ce este alb există.",
+    "tour": "Pornește turul", "tourStop": "Oprește turul", "overview": "Toată țara", "view3d": "3D", "view2d": "2D", "viewLabel": "Tipul hărții",
+    "cities": "Orașe", "layers": "Straturi", "real": "Există", "concept": "Imaginat",
+    "zoomIn": "Apropie", "zoomOut": "Depărtează", "left": "Rotește la stânga", "right": "Rotește la dreapta",
+    "help": "Trage ca să rotești. Pentru zoom folosește butoanele, tastele + și − sau ciupirea.",
+    "today": "Astăzi", "future": "Scenariu 2050", "tension": "Ce ar putea merge prost", "close": "Închide orașul", "next": "Orașul următor",
+    "canvas": "Hartă 3D a Republicii Moldova. Folosește săgețile ca să rotești și tastele + și − pentru zoom.",
+    "note": "Conturul și râurile vin din date geografice deschise. Relieful este generalizat și exagerat pe verticală de circa 54 de ori. Traseele sunt schematice.",
+    "fallback": "Dispozitivul nu poate afișa harta 3D, așa că vezi versiunea 2D cu aceleași orașe și straturi.",
+    "layer": { "mobility": "Mobilitate", "energy": "Energie", "education": "Educație", "economy": "Economie", "agriculture": "Agricultură", "environment": "Mediu", "culture": "Cultură" }
+  },
+  "sim": {
+    "title": "Construiește Moldova ta.",
+    "lead": "Ai 100 de noduri. Fiecare domeniu primește câte rânduri îi dai, iar din alegerile tale se țese un covor. Nu ajung pentru toate, și asta e ideea.",
+    "left": "Noduri rămase", "leftNone": "Ai folosit tot bugetul", "limit": "Bugetul e epuizat. Scade alt domeniu ca să poți adăuga aici.",
+    "domain": { "edu": "Educație", "health": "Sănătate", "infra": "Infrastructură", "energy": "Energie verde", "agri": "Agricultură", "digital": "Digitalizare", "research": "Cercetare", "culture": "Cultură", "env": "Protecția mediului" },
+    "ind": { "life": "Calitatea vieții", "sustain": "Sustenabilitate", "mobility": "Mobilitate", "access": "Acces la educație", "innovation": "Inovație", "economy": "Dezvoltare economică", "resilience": "Reziliență", "inclusion": "Incluziune socială" },
+    "presets": "Pornește de la un scenariu", "preset": { "balanced": "Moldova echilibrată", "green": "Moldova verde", "digital": "Moldova digitală", "connected": "Moldova conectată", "inclusive": "Moldova incluzivă" },
+    "reset": "Golește covorul", "save": "Salvează pe dispozitiv", "saved": "Salvat pe acest dispozitiv", "restore": "Reia scenariul salvat", "saveFail": "Browserul nu permite salvarea. Folosește linkul scenariului.",
+    "results": "Ce iese din alegerile tale", "resultsLead": "Scoruri de la 0 la 100, utile doar pentru a compara scenarii între ele. Nu sunt prognoze.",
+    "compare": "Compară cu", "mine": "Scenariul tău", "table": "Indicator",
+    "advice": "Ce s-ar schimba", "adv": {
+      "spend": "Următoarele noduri ar conta cel mai mult în {{to}}: media ar crește cu {{gain}} puncte.",
+      "shift": "Dacă muți 5 noduri din {{from}} în {{to}}, media crește cu {{gain}} puncte.",
+      "pressure": "{{from}} îți ia {{gain}} puncte la {{hits}}. {{to}} ar reduce pierderea.",
+      "limit": "{{from}} nu dă tot ce poate, pentru că depinde de {{to}}.",
+      "done": "Nicio mutare de 5 noduri nu mai crește sensibil media. De aici încolo contează ce consideri tu important."
+    },
+    "how": "Cum calculează simulatorul", "howText": [
+      "Este un model educațional, construit de noi pentru acest proiect. Nu a fost validat economic și nu descrie bugetul real al statului.",
+      "Primele noduri într-un domeniu aduc cel mai mult; următoarele, tot mai puțin.",
+      "Unele domenii depind de altele: digitalizarea și cercetarea de educație, energia și sănătatea de infrastructură, agricultura de mediu.",
+      "Unele investiții au un cost: drumurile și agricultura apasă asupra mediului, digitalizarea consumă energie și îi poate lăsa în urmă pe cei fără competențe.",
+      "Ce lipsește: timpul, demografia, corupția, contextul extern și diferențele dintre regiuni."
+    ], "weights": "Ponderile modelului",
+    "poster": "Moldova mea în 2050", "posterTitle": "Moldova mea\nîn 2050", "posterLead": "Covorul tău, gata de distribuit. 1080 × 1350 px, potrivit pentru Instagram, Facebook și LinkedIn.",
+    "name": "Numele tău pe poster (opțional)", "make": "Descarcă posterul", "made": "Posterul a fost descărcat", "share": "Distribuie", "copy": "Copiază linkul scenariului", "copied": "Link copiat", "copyFail": "Nu am putut copia. Linkul este în bara de adrese.",
+    "empty": "Dă câteva noduri unui domeniu ca să poți face posterul.", "posterNote": "Scenariu imaginat, nu prognoză. MD.2050, DEN Studio.",
+    "carpetAlt": "Covorul scenariului tău: {{list}}.", "unspent": "{{n}} nealocate"
+  },
+  "manifest": {
+    "title": "Moldova anului 2050 nu începe în 2050. Începe astăzi.",
+    "lines": [
+      ["Responsabilitate", "Nimeni nu moștenește un viitor gata făcut. Îl primim în lucru, cu firele încă pe război."],
+      ["Educație", "Un copil care învață azi să întrebe va decide în 2050 ce merită păstrat."],
+      ["Creativitate", "Înainte să fie buget, lege sau șantier, orice loc bun a fost desenul cuiva."],
+      ["Inovație", "Nou nu înseamnă adus de departe. Uneori înseamnă o fântână reparată mai inteligent."],
+      ["Sustenabilitate", "Nistrul, Codrii și cernoziomul nu sunt decor. Sunt condiția pentru tot restul."],
+      ["Comunitate", "Un covor mare nu se țese de unul singur."],
+      ["Identitate", "Vorbim mai multe limbi și avem amintiri diferite. Modelul ține tocmai pentru că firele nu sunt la fel."],
+      ["Curaj", "A imagina o alternativă nu e naivitate. E prima schiță."]
+    ],
+    "question": "Tu ce viitor ai construi?", "cta": "Construiește Moldova ta"
+  },
+  "sources": {
+    "title": "Surse și metodologie", "lead": "Cifrele despre prezent vin din publicații oficiale. Tot ce ține de 2050 este ficțiune asumată, nu proiect guvernamental sau prognoză.",
+    "org": "Instituție", "doc": "Document", "period": "Perioadă", "accessed": "Consultat",
+    "notes": ["Datele BNS nu includ localitățile din stânga Nistrului și municipiul Bender. Harta arată întregul teritoriu recunoscut internațional.", "Ponderea producției de energie în consum este calculul nostru, pe baza valorilor BNS.", "În reprezentarea cu noduri, valorile sunt rotunjite la cel mai apropiat multiplu de 5 000."]
+  },
+  "footer": { "by": "An independent creative initiative by DEN Studio.", "about": "MD.2050 este gândit și realizat de DEN Studio, studio de design din Moldova. Este un proiect propriu, fără finanțare, parteneri sau susținere instituțională.", "idea": "Identitatea pornește de la scoarța moldovenească: un covor este o imagine construită din decizii mici, repetate. Harta, graficele, iconurile și posterul folosesc același nod.", "status": "Versiune în lucru. Sunt gata introducerea, Moldova astăzi, harta, simulatorul și manifestul.", "top": "Înapoi sus" }
+}

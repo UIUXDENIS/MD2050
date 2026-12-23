@@ -1,0 +1,94 @@
+{
+  "meta": { "title": "MD.2050: Designing Tomorrow", "desc": "An interactive journey through what the Republic of Moldova could become by 2050. An independent creative initiative by DEN Studio." },
+  "skipToContent": "Skip to content",
+  "nav": { "label": "Chapters", "today": "Moldova today", "map": "The map", "sim": "The simulator", "manifest": "Manifesto", "sources": "Sources", "lang": "Language", "menu": "Menu", "close": "Close", "progress": "How far you have explored" },
+  "sound": { "on": "Turn sound on", "off": "Turn sound off", "volume": "Volume" },
+  "hero": { "title": "The future isn’t something we wait for. It’s something we build.", "sub": "An interactive journey through what the Republic of Moldova could become by 2050.", "cta": "Explore the future", "skip": "Skip intro", "replay": "Replay intro", "concept": "The city shown here is an imagined scenario.", "mapAlt": "A relief map of Moldova woven from knots, with Chișinău’s City Gates rising above the capital." },
+  "today": {
+    "title": "Before 2050, let’s count what we have.",
+    "lead": "Every knot in the fabric below stands for 5,000 people. Change the question and the same country takes on a different colour.",
+    "modes": { "all": "How many we are", "area": "Where we live", "loss": "How many we lost" },
+    "modesLabel": "Choose a question",
+    "all": { "big": "2,409.2 thousand", "text": "people usually lived in the country at the 2024 census.", "alt": "482 knots, each standing for 5,000 people." },
+    "area": { "big": "53.6% rural", "text": "1,290.2 thousand people live in villages and 1,119.0 thousand in towns. The statistics bureau calls Moldova practically the most rural country in Europe.", "alt": "258 rural knots and 224 urban knots.", "rural": "Village", "urban": "Town" },
+    "loss": { "big": "−49.9 thousand", "text": "people in two years: from 2,415.5 thousand on 1 January 2024 to 2,365.6 thousand on 1 January 2026. Ten knots come loose from the edge.", "alt": "483 knots, 10 of them loose.", "lost": "Lost in two years" },
+    "migTitle": "Departures are slowing, but they haven’t stopped.",
+    "migText": "Net migration in thousands of people. Each hanging thread is a thousand more people who left than arrived.",
+    "powerTitle": "We generate just over a quarter of the electricity we use.",
+    "powerText": "Primary production against gross domestic electricity consumption, in GWh. Production fell to 651 GWh in 2024 and recovered to 1,163 in 2025.",
+    "powerMade": "Generated", "powerUsed": "Consumed", "powerRatio": "{{v}}% of use",
+    "ren": "Renewables made up 20.8% of gross final energy consumption in 2024, down from 23.0% in 2023.",
+    "lifeTitle": "On average, women live almost nine years longer than men.",
+    "lifeText": "Life expectancy at birth, in years.", "men": "Men", "women": "Women",
+    "pupilsTitle": "More pupils and students", "pupilsUnit": "thousand, 2025/26 school year",
+    "passTitle": "More people on public transport", "passUnit": "million passengers in 2025",
+    "netTitle": "More people online", "netUnit": "broadband subscribers per 100 inhabitants, 2025",
+    "agriTitle": "The harvest follows the weather", "agriText": "Output in thousand tonnes. The gap between a good year and a dry one shows how exposed farming is.", "cereals": "Cereals and pulses", "grapes": "Grapes",
+    "gdpTitle": "The economy in 2025", "gdpUnit": "billion lei, nominal GDP", "gdpText": "Up 2.4% in real terms on 2024. That is 149,752 lei per person.",
+    "natTitle": "Protected nature", "natUnit": "of key biodiversity areas are protected, 2025",
+    "missing": "Air quality, GDP by sector and road condition are missing. We found no recent figure for them that we could check directly at an official source, so we list them as unavailable.",
+    "source": "Source", "table": "See the data as a table", "year": "Year"
+  },
+  "map": {
+    "title": "A country you can turn in your hands.",
+    "lead": "Pick a town to see what it might become, or take the tour. Everything in lime is imagined; everything in white exists.",
+    "tour": "Start the tour", "tourStop": "Stop the tour", "overview": "Whole country", "view3d": "3D", "view2d": "2D", "viewLabel": "Map type",
+    "cities": "Towns", "layers": "Layers", "real": "Exists", "concept": "Imagined",
+    "zoomIn": "Zoom in", "zoomOut": "Zoom out", "left": "Rotate left", "right": "Rotate right",
+    "help": "Drag to rotate. To zoom, use the buttons, the + and − keys, or pinch.",
+    "today": "Today", "future": "2050 scenario", "tension": "What could go wrong", "close": "Close town", "next": "Next town",
+    "canvas": "3D map of the Republic of Moldova. Use the arrow keys to rotate and + and − to zoom.",
+    "note": "The outline and rivers come from open geographic data. Relief is generalised and vertically exaggerated about 54 times. Routes are schematic.",
+    "fallback": "This device can’t show the 3D map, so here is the 2D version with the same towns and layers.",
+    "layer": { "mobility": "Mobility", "energy": "Energy", "education": "Education", "economy": "Economy", "agriculture": "Agriculture", "environment": "Environment", "culture": "Culture" }
+  },
+  "sim": {
+    "title": "Build your Moldova.",
+    "lead": "You have 100 knots. Each field gets as many rows as you give it, and your choices weave a carpet. There aren’t enough for everything, and that is the point.",
+    "left": "Knots left", "leftNone": "You’ve used the whole budget", "limit": "The budget is spent. Lower another field to add more here.",
+    "domain": { "edu": "Education", "health": "Health", "infra": "Infrastructure", "energy": "Green energy", "agri": "Agriculture", "digital": "Digitalisation", "research": "Research", "culture": "Culture", "env": "Environment" },
+    "ind": { "life": "Quality of life", "sustain": "Sustainability", "mobility": "Mobility", "access": "Access to education", "innovation": "Innovation", "economy": "Economic growth", "resilience": "Resilience", "inclusion": "Social inclusion" },
+    "presets": "Start from a scenario", "preset": { "balanced": "Balanced Moldova", "green": "Green Moldova", "digital": "Digital Moldova", "connected": "Connected Moldova", "inclusive": "Inclusive Moldova" },
+    "reset": "Clear the carpet", "save": "Save on this device", "saved": "Saved on this device", "restore": "Restore saved scenario", "saveFail": "This browser won’t allow saving. Use the scenario link instead.",
+    "results": "What your choices lead to", "resultsLead": "Scores from 0 to 100, useful only for comparing scenarios with each other. They are not forecasts.",
+    "compare": "Compare with", "mine": "Your scenario", "table": "Indicator",
+    "advice": "What would change", "adv": {
+      "spend": "Your next knots would count most in {{to}}: the average would rise by {{gain}} points.",
+      "shift": "Move 5 knots from {{from}} to {{to}} and the average rises by {{gain}} points.",
+      "pressure": "{{from}} costs you {{gain}} points of {{hits}}. {{to}} would reduce the loss.",
+      "limit": "{{from}} is held back because it depends on {{to}}.",
+      "done": "No 5-knot move raises the average much further. From here on, it’s about what matters to you."
+    },
+    "how": "How the simulator works", "howText": [
+      "This is an educational model we built for this project. It has not been economically validated and does not describe the real state budget.",
+      "The first knots in a field bring the most; each one after that brings less.",
+      "Some fields depend on others: digitalisation and research on education, energy and health on infrastructure, agriculture on the environment.",
+      "Some investments carry a cost: roads and farming put pressure on nature, while digital services use energy and can leave people without the skills behind.",
+      "What’s missing: time, demographics, corruption, outside events and differences between regions."
+    ], "weights": "Model weights",
+    "poster": "My Moldova in 2050", "posterTitle": "My Moldova\nin 2050", "posterLead": "Your carpet, ready to share. 1080 × 1350 px, sized for Instagram, Facebook and LinkedIn.",
+    "name": "Your name on the poster (optional)", "make": "Download the poster", "made": "Poster downloaded", "share": "Share", "copy": "Copy scenario link", "copied": "Link copied", "copyFail": "Couldn’t copy. The link is in the address bar.",
+    "empty": "Give a field a few knots to make a poster.", "posterNote": "An imagined scenario, not a forecast. MD.2050, DEN Studio.",
+    "carpetAlt": "Your scenario’s carpet: {{list}}.", "unspent": "{{n}} unspent"
+  },
+  "manifest": {
+    "title": "Moldova in 2050 doesn’t begin in 2050. It begins today.",
+    "lines": [
+      ["Responsibility", "Nobody inherits a finished future. It comes to us in progress, the threads still on the loom."],
+      ["Education", "A child who learns to ask questions today will decide in 2050 what is worth keeping."],
+      ["Creativity", "Before it was a budget, a law or a building site, every good place was somebody’s drawing."],
+      ["Innovation", "New doesn’t have to come from far away. Sometimes it is a village well, repaired more cleverly."],
+      ["Sustainability", "The Nistru, the Codri forests and the black soil aren’t scenery. Everything else depends on them."],
+      ["Community", "Nobody weaves a large carpet alone."],
+      ["Identity", "We speak several languages and carry different memories. The pattern holds because the threads differ."],
+      ["Courage", "Imagining an alternative isn’t naive. It’s the first sketch."]
+    ],
+    "question": "What future would you build?", "cta": "Build your Moldova"
+  },
+  "sources": {
+    "title": "Sources and method", "lead": "Figures about the present come from official publications. Everything about 2050 is openly fiction, not a government project or a forecast.",
+    "org": "Institution", "doc": "Document", "period": "Period", "accessed": "Accessed",
+    "notes": ["National statistics exclude localities on the left bank of the Nistru and the municipality of Bender. The map shows the whole internationally recognised territory.", "The share of electricity generated against consumption is our own calculation from the bureau’s figures.", "In the knot chart, values are rounded to the nearest 5,000."]
+  },
+  "footer": { "by": "An independent creative initiative by DEN Studio.", "about": "MD.2050 is conceived and made by DEN Studio, a design studio in Moldova. It is a self-initiated project with no funding, partners or institutional backing.", "idea": "The identity grows out of the Moldovan woven carpet: an image built from small, repeated decisions. The map, charts, icons and poster all share the same knot.", "status": "Work in progress. The intro, Moldova today, the map, the simulator and the manifesto are ready.", "top": "Back to top" }
+}
