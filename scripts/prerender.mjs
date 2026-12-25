@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import fs from 'node:fs'
 import path from 'node:path'
 const out = path.resolve('node_modules/.ssr')
-await build({ configFile: false, plugins: [react()], logLevel: 'error', publicDir: false, build: { ssr: 'src/entry-server.tsx', outDir: out, assetsDir: 'assets', emptyOutDir: true, rollupOptions: { output: { entryFileNames: 'entry.mjs', assetFileNames: 'assets/[name]-[hash][extname]' } } } })
+await build({ configFile: false, base: process.env.VITE_BASE || '/', plugins: [react()], logLevel: 'error', publicDir: false, build: { ssr: 'src/entry-server.tsx', outDir: out, assetsDir: 'assets', emptyOutDir: true, rollupOptions: { output: { entryFileNames: 'entry.mjs', assetFileNames: 'assets/[name]-[hash][extname]' } } } })
 const { render } = await import(path.join(out, 'entry.mjs'))
 const files = fs.readdirSync('dist/assets')
 for (const l of ['ro', 'en', 'ru']) {

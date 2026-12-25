@@ -21,7 +21,11 @@ export function seo(site: string): Plugin {
     },
   }
 }
+/** Calea sub care stă site-ul: „/” pe un domeniu propriu, „/MD2050/” pe GitHub Pages. */
+export const base = process.env.VITE_BASE || '/'
+const notFound: Plugin = { name: 'md2050-404', closeBundle() { if (base !== '/' && fs.existsSync('dist/404.html')) fs.writeFileSync('dist/404.html', fs.readFileSync('dist/404.html', 'utf8').replace(/href="\/(?!\/)/g, `href="${base}`)) } }
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), seo((loadEnv(mode, process.cwd()).VITE_SITE_URL ?? '').replace(/\/$/, ''))],
+  base,
+  plugins: [react(), notFound, seo((loadEnv(mode, process.cwd()).VITE_SITE_URL ?? '').replace(/\/$/, ''))],
   build: { target: 'es2022', assetsInlineLimit: 0, chunkSizeWarningLimit: 700, rollupOptions: { input: { ro: 'index.html', en: 'en/index.html', ru: 'ru/index.html' } } },
 }))

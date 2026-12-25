@@ -1,5 +1,9 @@
 # MD.2050 — Designing Tomorrow
 
+**Live:** https://uiuxdenis.github.io/MD2050/ · [English](https://uiuxdenis.github.io/MD2050/en/) · [Русский](https://uiuxdenis.github.io/MD2050/ru/)
+
+![Moldova în 2050, țesută din noduri](docs/captures/01-deschidere.jpg)
+
 Experiență web interactivă despre cum ar putea arăta Republica Moldova în 2050. An independent creative initiative by DEN Studio.
 
 **Versiunea 2.0.** Audit: [AUDIT.md](AUDIT.md). Teste: [docs/TEST_REPORT.md](docs/TEST_REPORT.md). Case study: [docs/CASE_STUDY.md](docs/CASE_STUDY.md).
@@ -29,7 +33,9 @@ Limbi: `/` română, `/en/` engleză, `/ru/` rusă.
 
 La prima rulare Playwright: `npx playwright install chromium`.
 
-## Publicare (doar după aprobare)
+## Publicare
+
+Pe GitHub Pages, fiecare push pe `main` construiește și publică automat (`.github/workflows/deploy.yml`). Pentru altă gazdă:
 
 1. Copiază `.env.example` în `.env` și setează `VITE_SITE_URL`. Fără el, canonical, hreflang, imaginea Open Graph și sitemap-ul nu sunt generate.
 2. `npm run build`

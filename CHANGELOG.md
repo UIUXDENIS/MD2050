@@ -1,4 +1,6 @@
 # Changelog
+## 2.0.1 — 25.12.2026
+- Publicare pe GitHub Pages: adrese sub `/MD2050/`, pornire automată la fiecare push.
 ## 2.0.0 — 23.12.2026
 **Nou:** Time Portal; Acum și atunci (8 locuri); capitolele Orașe, Mobilitate, Energie, Educație, Agricultură, Economie, Sănătate, Cultură; O zi în 2050 (Ana); Capsula timpului; 11 scene 3D și 32 de imagini randate; cuprins; tururi tematice.
 **Schimbat:** deschidere refăcută, cu anul în spatele țării și silueta Chișinăului; umbre și ceață pe relief; simulator cu 12 scenarii, comparație cu până la trei, relații între domenii, postere în 3 formate × 3 compoziții, PNG și SVG.
